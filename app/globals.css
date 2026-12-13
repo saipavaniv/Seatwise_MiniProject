@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+/* Seatwise design tokens. One brand accent (signal orange), ink for actions, three outcome colours. */
+:root {
+  /* Warm, mature palette: wine for action, marigold for emphasis, teal for calm contrast, on cream. */
+  --ink: #221a16;
+  --ink-2: #3b312b;
+  --muted: #6b5f56;
+  --subtle: #9a8d81;
+  --paper: #fffcf6;
+  --cream: #f7f1e6;
+  --wash: #f1e9dc;
+  --wash-2: #e8ddcb;
+  --rule: #e4d9c8;
+  --rule-strong: #cbbca6;
+  --brand: #7b1e2e;
+  --brand-ink: #5c1421;
+  --brand-wash: #f6e5e3;
+  --accent: #e3a21a;
+  --accent-ink: #94650a;
+  --accent-wash: #fbefd3;
+  --teal: #1f5c58;
+  --teal-wash: #e0ece8;
+  --night: #261d19;
+  --safe: #2e6b4a;
+  --safe-wash: #e2efe6;
+  --target: #a8650a;
+  --target-wash: #fbeed6;
+  --reach: #7a3b6e;
+  --reach-wash: #f3e5ef;
+  --danger: #b4362a;
+  --danger-wash: #f9e7e4;
+  --info: #1f5c58;
+  --info-wash: #e0ece8;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-paper: var(--paper);
+  --color-cream: var(--cream);
+  --color-wash: var(--wash);
+  --color-wash-2: var(--wash-2);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-wash: var(--brand-wash);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-wash: var(--accent-wash);
+  --color-teal: var(--teal);
+  --color-teal-wash: var(--teal-wash);
+  --color-night: var(--night);
+  --color-safe: var(--safe);
+  --color-safe-wash: var(--safe-wash);
+  --color-target: var(--target);
+  --color-target-wash: var(--target-wash);
+  --color-reach: var(--reach);
+  --color-reach-wash: var(--reach-wash);
+  --color-danger: var(--danger);
+  --color-danger-wash: var(--danger-wash);
+  --color-info: var(--info);
+  --color-info-wash: var(--info-wash);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+}
+::selection {
+  background: var(--accent);
+  color: var(--ink);
+}
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* Numbers line up in tables and figures. */
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.link {
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 3px;
+}
+.link:hover {
+  text-decoration-color: var(--ink);
+}
+
+/* Prose for policy and methodology pages. */
+.prose-sw h2 { font-size: 1.25rem; font-weight: 600; margin: 2rem 0 0.5rem; letter-spacing: -0.01em; }
+.prose-sw h3 { font-size: 1rem; font-weight: 600; margin: 1.5rem 0 0.25rem; }
+.prose-sw p, .prose-sw li { color: var(--ink-2); line-height: 1.7; }
+.prose-sw p { margin: 0.6rem 0; }
+.prose-sw ul { list-style: disc; padding-left: 1.25rem; margin: 0.5rem 0; }
+.prose-sw a { text-decoration: underline; text-underline-offset: 3px; }
+.prose-sw code { font-family: var(--font-mono); font-size: 0.85em; background: var(--wash); padding: 0.1em 0.3em; border-radius: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Display serif: Fraunces, optical size on, kept firm (no "soft" axis) so it reads formal. */
+.font-serif, .display {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 0, "WONK" 0;
+  letter-spacing: -0.015em;
+}
+.display em { font-style: italic; color: var(--brand); }
+
+/* Scroll reveal (components/motion/reveal.tsx) */
+[data-reveal] { opacity: 0; transform: translateY(14px); transition: opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: var(--reveal-delay, 0ms); }
+[data-reveal="shown"] { opacity: 1; transform: none; }
+
+/* Ticker */
+@keyframes sw-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee-track { display: flex; width: max-content; animation: sw-marquee 60s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* Seat map */
+@keyframes sw-seat-in { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.seat { transform-box: fill-box; transform-origin: center; animation: sw-seat-in 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+@keyframes sw-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.rise { animation: sw-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+@keyframes sw-underline { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.ink-underline { position: relative; display: inline-block; }
+.ink-underline::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0.06em; height: 0.12em; background: var(--accent); transform-origin: left; animation: sw-underline 900ms 500ms cubic-bezier(0.2, 0.7, 0.2, 1) both; z-index: -1; }
+@keyframes sw-ring { from { stroke-dashoffset: var(--ring-from); } }

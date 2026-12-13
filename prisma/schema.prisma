@@ -1,0 +1,536 @@
+// Seatwise data model. Every fact shown to users carries where it came from (see Source fields and docs/DATA.md).
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  student
+  institution
+  admin
+}
+
+// ───────────────────────────── Accounts (Auth.js)
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String?   @unique
+  emailVerified DateTime?
+  image         String?
+  role          Role?
+  isDemo        Boolean   @default(false) // sample account created by `npm run demo:on`; never shown to real colleges
+  demoGuest     Boolean   @default(false) // a real student account the presenter attached to the demo, so demo colleges can reach it
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts      Account[]
+  sessions      Session[]
+  student       StudentProfile?
+  memberships   InstitutionMember[]
+  notifications Notification[]
+  savedColleges SavedCollege[]
+}
+
+model Account {
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([provider, providerAccountId])
+}
+
+model Session {
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@id([identifier, token])
+}
+
+// ───────────────────────────── Reference data (public sources)
+model Institution {
+  id              String   @id @default(cuid())
+  aisheCode       String   @unique
+  slug            String   @unique
+  name            String // the name people know (NIRF, else JoSAA, else AISHE)
+  aisheName       String? // as listed in AISHE
+  category        String // College, University, Standalone institution, R&D institute
+  state           String
+  district        String?
+  city            String?
+  urbanRural      String?
+  collegeType     String?
+  management      String?
+  yearEstablished Int?
+  website         String?
+  universityCode  String?
+  universityName  String?
+  universityType  String?
+  nirfRank        Int?
+  nirfYear        Int?
+  nirfScore       Float?
+  nirfYearsRanked Int      @default(0)
+  josaaType       String? // IIT, NIT, IIIT, GFTI
+  josaaName       String?
+  onSeatwise      Boolean  @default(false) // has at least one approved institution member
+  ownership       String? // government | aided | private, derived from AISHE management / university type
+  isDemo          Boolean  @default(false) // the sample college from `npm run demo:on`
+  createdAt       DateTime @default(now())
+
+  nirf       NirfRank[]
+  programmes Programme[]
+  members    InstitutionMember[]
+  offers     Offer[]
+  consents   Consent[]
+  ledger     CreditLedger[]
+  payments   Payment[]
+  saved      SavedCollege[]
+
+  @@index([state])
+  @@index([nirfRank])
+  @@index([josaaType])
+  @@index([category])
+  @@index([ownership])
+}
+
+model NirfRank {
+  id            String       @id @default(cuid())
+  year          Int
+  rank          Int
+  score         Float
+  name          String
+  city          String?
+  state         String?
+  aisheCode     String?
+  nirfId        String?
+  tlr           Float?
+  rpc           Float?
+  go            Float?
+  oi            Float?
+  perception    Float?
+  institutionId String?
+  institution   Institution? @relation(fields: [institutionId], references: [id], onDelete: SetNull)
+
+  @@unique([year, rank, name])
+  @@index([institutionId])
+  @@index([year])
+}
+
+model Programme {
+  id              String    @id
+  institutionId   String
+  name            String // JoSAA programme string, or the institution's own name for it
+  branch          String
+  degree          String?
+  degreeShort     String?
+  durationYears   Int?
+  source          String // "josaa" | "institution"
+  firstYear       Int?
+  lastYear        Int?
+  // Self-reported by the institution (shown with that label)
+  seats           Int?
+  annualFeeInr    Int?
+  scholarshipNote String?
+  updatedByInstAt DateTime?
+
+  institution Institution @relation(fields: [institutionId], references: [id], onDelete: Cascade)
+  cutoffs     Cutoff[]
+  forecasts   Forecast[]
+  offers      Offer[]
+
+  @@index([institutionId])
+  @@index([branch])
+}
+
+model Cutoff {
+  id          String    @id @default(cuid())
+  programmeId String
+  year        Int
+  round       Int
+  quota       String // AI, OS, HS
+  seatType    String // OPEN, OBC-NCL, SC, ST, EWS, ... (PwD)
+  gender      String // Neutral, Female
+  openingRank Int?
+  closingRank Int
+  source      String
+  programme   Programme @relation(fields: [programmeId], references: [id], onDelete: Cascade)
+
+  @@unique([programmeId, year, quota, seatType, gender])
+  @@index([quota, seatType, gender, year])
+}
+
+model Forecast {
+  id          String    @id @default(cuid())
+  programmeId String
+  year        Int
+  quota       String
+  seatType    String
+  gender      String
+  lastClosing Int
+  p10         Int
+  p50         Int
+  p90         Int
+  sigma       Float
+  model       String
+  programme   Programme @relation(fields: [programmeId], references: [id], onDelete: Cascade)
+
+  @@unique([programmeId, year, quota, seatType, gender])
+  @@index([quota, seatType, gender])
+}
+
+// ───────────────────────────── Students
+model StudentProfile {
+  userId             String    @id
+  phone              String?
+  phoneVerifiedAt    DateTime?
+  birthYear          Int?
+  isMinor            Boolean   @default(false)
+  guardianName       String?
+  guardianEmail      String?
+  guardianToken      String?   @unique
+  guardianApprovedAt DateTime?
+  homeState          String?
+  city               String?
+  category           String    @default("OPEN")
+  gender             String    @default("Neutral") // JoSAA pool: Neutral or Female
+  class12Percent     Float?
+  class12Board       String?
+  class12Status      String? // appearing | passed
+  stream             String? // PCM | PCB | PCMB | Commerce | Arts
+  courses            String[]  @default([]) // course guide slugs (lib/courses.ts)
+  ownershipPref      String    @default("any") // any | government | private
+  aboutMe           String? // up to 300 characters, shown to colleges anonymously; contact details are rejected
+  jeeMainRank        Int? // common rank list (CRL)
+  categoryRank       Int? // JEE Main category rank, for reserved seats
+  jeeAdvancedRank    Int? // IIT seats are allotted on JEE Advanced ranks
+  jeeMainPercentile  Float?
+  rankIsPredicted    Boolean   @default(false)
+  branches           String[]
+  states             String[]
+  budgetInr          Int?
+  wantsScholarship   Boolean   @default(false)
+  // Visibility to colleges, chosen by the student
+  discoverable       Boolean   @default(false)
+  autoShare          Boolean   @default(false)
+  shareFields        String[]  @default(["name", "email"])
+  score              Int?
+  scoreBreakdown     Json?
+  onboardedAt        DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  user     User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  records  StudentRecord[]
+  offers   Offer[]
+  consents Consent[]
+  exams    StudentExam[]
+
+  @@index([discoverable, score])
+}
+
+/// Entrance exams (seeded from data/exams.json; dates editable by admins).
+model Exam {
+  id          String   @id // e.g. "jee-main"
+  name        String
+  full        String
+  body        String
+  website     String
+  scope       String
+  homeState   String?
+  streams     String[]
+  courses     String[]
+  summary     String
+  minGeneral  Float?
+  minReserved Float?
+  reservedFor String[] @default([])
+  marksBasis  String?
+  marksNote   String?
+  scoreKind   String? // rank | percentile | marks
+  scoreLabel  String?
+  scoreMax    Int?
+  predicts    Boolean  @default(false) // we have real cut-offs to predict chances (JoSAA)
+  events      Json // [{ label, kind: apply|exam, start: "YYYY-MM[-DD]", end?, approx? }]
+  sources     String[]
+  verifiedAt  DateTime
+  updatedById String?
+  updatedAt   DateTime @updatedAt
+
+  students StudentExam[]
+}
+
+/// An exam a student is taking or has taken, with their result once they have one.
+model StudentExam {
+  studentId String
+  examId    String
+  status    String   @default("planning") // planning | appeared | result
+  score     Float?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  student StudentProfile @relation(fields: [studentId], references: [userId], onDelete: Cascade)
+  exam    Exam           @relation(fields: [examId], references: [id], onDelete: Cascade)
+
+  @@id([studentId, examId])
+  @@index([examId])
+}
+
+model StudentRecord {
+  id        String         @id @default(cuid())
+  studentId String
+  kind      String // CLASS12, JEE_MAIN, JEE_ADVANCED, OTHER
+  label     String
+  value     String
+  status    String         @default("SELF_REPORTED") // PREDICTED, SELF_REPORTED, UPLOADED, CHECKED
+  fileName  String?
+  fileMime  String?
+  fileData  Bytes? // the uploaded document (≤ 2 MB), kept in the database so any host works without a disk
+  checkedAt DateTime?
+  createdAt DateTime       @default(now())
+  student   StudentProfile @relation(fields: [studentId], references: [userId], onDelete: Cascade)
+
+  @@index([studentId])
+}
+
+model SavedCollege {
+  userId        String
+  institutionId String
+  createdAt     DateTime    @default(now())
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  institution   Institution @relation(fields: [institutionId], references: [id], onDelete: Cascade)
+
+  @@id([userId, institutionId])
+}
+
+// ───────────────────────────── Intent engine (first-party, after cookie consent only)
+model IntentEvent {
+  id            String   @id @default(cuid())
+  anonymousId   String
+  userId        String?
+  type          String // view_college, view_programme, filter, compare, save, apply_link, predict
+  weight        Int
+  institutionId String?
+  programmeId   String?
+  branch        String?
+  state         String?
+  createdAt     DateTime @default(now())
+
+  @@index([anonymousId])
+  @@index([userId])
+  @@index([createdAt])
+}
+
+model CookieConsentLog {
+  id          String   @id @default(cuid())
+  anonymousId String
+  analytics   Boolean
+  personalise Boolean
+  userAgent   String?
+  createdAt   DateTime @default(now())
+}
+
+// ───────────────────────────── Marketplace
+model InstitutionMember {
+  id            String      @id @default(cuid())
+  userId        String
+  institutionId String
+  designation   String
+  officialEmail String
+  phone         String?
+  status        String      @default("PENDING") // PENDING, APPROVED, REJECTED
+  note          String?
+  decidedBy     String?
+  decidedAt     DateTime?
+  createdAt     DateTime    @default(now())
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  institution   Institution @relation(fields: [institutionId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, institutionId])
+  @@index([status])
+}
+
+model Offer {
+  id              String         @id @default(cuid())
+  institutionId   String
+  studentId       String
+  programmeId     String?
+  kind            String         @default("OFFER") // OFFER (seat + scholarship) or INVITE (invitation to apply / talk)
+  message         String
+  scholarshipInr  Int            @default(0)
+  netFeeInr       Int?
+  expiresAt       DateTime
+  status          String         @default("SENT") // SENT, SEEN, ACCEPTED, DECLINED, EXPIRED, WITHDRAWN
+  predictedAccept Float?
+  seenAt          DateTime?
+  respondedAt     DateTime?
+  createdById     String
+  createdAt       DateTime       @default(now())
+  institution     Institution    @relation(fields: [institutionId], references: [id], onDelete: Cascade)
+  student         StudentProfile @relation(fields: [studentId], references: [userId], onDelete: Cascade)
+  programme       Programme?     @relation(fields: [programmeId], references: [id], onDelete: SetNull)
+  consent         Consent?
+
+  @@index([institutionId, createdAt])
+  @@index([studentId, status])
+}
+
+// A consent receipt: the student chose to share these fields with this institution.
+model Consent {
+  id            String         @id @default(cuid())
+  receiptNo     String         @unique
+  studentId     String
+  institutionId String
+  offerId       String?        @unique
+  via           String // OFFER_ACCEPTED or OPEN_PROFILE (student pre-approved verified colleges)
+  fieldsShared  String[]
+  expiresAt     DateTime
+  withdrawnAt   DateTime?
+  createdAt     DateTime       @default(now())
+  student       StudentProfile @relation(fields: [studentId], references: [userId], onDelete: Cascade)
+  institution   Institution    @relation(fields: [institutionId], references: [id], onDelete: Cascade)
+  offer         Offer?         @relation(fields: [offerId], references: [id], onDelete: SetNull)
+  unlock        Unlock?
+  messages      Message[]
+  rating        ContactRating?
+
+  @@unique([studentId, institutionId, via])
+  @@index([institutionId])
+}
+
+// The paid step: an institution spends one Connect Credit to see contact details under a consent.
+model Unlock {
+  id            String   @id @default(cuid())
+  consentId     String   @unique
+  institutionId String
+  studentId     String
+  unlockedById  String
+  creditedBack  Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  consent       Consent  @relation(fields: [consentId], references: [id], onDelete: Cascade)
+
+  @@index([institutionId])
+  @@index([studentId])
+}
+
+// Append-only. Balance = sum(delta). Rows are never updated or deleted.
+model CreditLedger {
+  id            String      @id @default(cuid())
+  institutionId String
+  delta         Int
+  reason        String // PURCHASE, UNLOCK, CREDIT_BACK, GRANT, REVERSAL
+  refId         String?
+  note          String?
+  createdById   String?
+  createdAt     DateTime    @default(now())
+  institution   Institution @relation(fields: [institutionId], references: [id], onDelete: Cascade)
+
+  @@unique([reason, refId])
+  @@index([institutionId, createdAt])
+}
+
+model Payment {
+  id                String      @id @default(cuid())
+  institutionId     String
+  pack              String
+  credits           Int
+  amountPaise       Int
+  currency          String      @default("INR")
+  provider          String      @default("razorpay") // razorpay or dev (local development only)
+  razorpayOrderId   String      @unique
+  razorpayPaymentId String?     @unique
+  status            String      @default("CREATED") // CREATED, PAID, FAILED
+  createdById       String
+  paidAt            DateTime?
+  createdAt         DateTime    @default(now())
+  institution       Institution @relation(fields: [institutionId], references: [id], onDelete: Cascade)
+
+  @@index([status])
+}
+
+model WebhookEvent {
+  id         String   @id // Razorpay event id (x-razorpay-event-id): makes the webhook idempotent
+  type       String
+  payload    Json
+  receivedAt DateTime @default(now())
+}
+
+model Message {
+  id        String    @id @default(cuid())
+  consentId String
+  senderId  String
+  fromRole  String // student or institution
+  body      String
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+  consent   Consent   @relation(fields: [consentId], references: [id], onDelete: Cascade)
+
+  @@index([consentId, createdAt])
+}
+
+model ContactRating {
+  id        String   @id @default(cuid())
+  consentId String   @unique
+  rating    String // HELPFUL, PUSHY, SPAM
+  note      String?
+  createdAt DateTime @default(now())
+  consent   Consent  @relation(fields: [consentId], references: [id], onDelete: Cascade)
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  kind      String
+  title     String
+  body      String
+  href      String?
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  action    String
+  entity    String
+  entityId  String?
+  meta      Json?
+  createdAt DateTime @default(now())
+
+  @@index([entity, entityId])
+  @@index([createdAt])
+}
+
+model DatasetImport {
+  id         String   @id
+  label      String
+  rows       Int
+  source     String
+  licence    String?
+  importedAt DateTime @default(now())
+}

@@ -1,0 +1,40 @@
+# ── Secrets: never commit ─────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+service-account*.json
+.vercel/
+
+# ── Student uploads (personal documents) ──────────────────────────────
+uploads/
+
+# ── Dependencies and build output ─────────────────────────────────────
+node_modules/
+.next/
+out/
+lib/generated/
+*.tsbuildinfo
+next-env.d.ts
+__pycache__/
+.venv/
+venv/
+
+# ── Local markers, scratch and logs ───────────────────────────────────
+.seeded*
+_to_delete/
+*.tgz
+*.log
+.DS_Store
+Thumbs.db
+.claude/settings.local.json
+
+# ── Test output ───────────────────────────────────────────────────────
+e2e/.auth/
+test-results/
+playwright-report/
+coverage/

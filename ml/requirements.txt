@@ -1,0 +1,6 @@
+# Python 3.11–3.13 recommended (pandas wheels are not yet published for every newer version)
+pandas>=2.2
+numpy>=1.26
+scipy>=1.12
+lightgbm>=4.3
+rapidfuzz>=3.6

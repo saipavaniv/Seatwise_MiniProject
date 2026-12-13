@@ -1,0 +1,135 @@
+josaa_name,aishe_code,matched_key,score,how
+"Assam University, Silchar",U-0050,assam university silchar,100.0,fuzzy
+Atal Bihari Vajpayee Indian Institute of Information Technology & Management Gwalior,U-0267,atal bihari vajpayee indian institute of information technology and management gwalior,100.0,fuzzy
+"Birla Institute of Technology, Deoghar Off-Campus",,birla institute of technology off campus jaipur,84.21052631578947,unmatched
+"Birla Institute of Technology, Mesra, Ranchi",U-0202,,100.0,forced
+"Birla Institute of Technology, Patna Off-Campus",,birla institute of technology off campus jaipur,86.02150537634408,unmatched
+CU Jharkhand,U-0204,,100.0,forced
+Central University of Haryana,U-0158,,100.0,forced
+Central University of Jammu,U-0631,central university of jammu,100.0,fuzzy
+"Central University of Rajasthan, Rajasthan",U-0392,,100.0,forced
+"Central institute of Technology Kokrajar, Assam",U-1067,central institute of technology kokrajhar,98.76543209876543,fuzzy
+"Chhattisgarh Swami Vivekanada Technical University, Bhilai (CSVTU Bhilai)",U-0083,chhattisgarh swami vivekanand technical university bhilai,98.24561403508771,fuzzy
+"Dr. B R Ambedkar National Institute of Technology, Jalandhar",U-0374,dr b r ambedkar national institute of technology jalandhar,100.0,fuzzy
+"Gati Shakti Vishwavidyalaya, Vadodara",U-0968,gati shakti vishwavidyalaya vadodara,100.0,fuzzy
+"Ghani Khan Choudhary Institute of Engineering and Technology, Malda, West Bengal",S-14559,,100.0,forced
+"Gurukula Kangri Vishwavidyalaya, Haridwar",U-0556,gurukul kangri vishwavidyalaya haridwar,98.73417721518987,fuzzy
+HNB Garhwal University Srinagar (Garhwal),U-0557,,100.0,forced
+INDIAN INSTITUTE OF INFORMATION TECHNOLOGY SENAPATI MANIPUR,U-0770,,100.0,forced
+"Indian Institute of Carpet Technology, Bhadohi",C-46732,indian institute of carpet technology bhadohi,100.0,fuzzy
+"Indian Institute of Crop Processing Technology, Thanjavur, Tamilnadu",,parisutham institute of technology and science thanjavur,73.77049180327869,unmatched
+"Indian Institute of Engineering Science and Technology, Shibpur",U-0584,indian institute of engineering science and technology shibpur,100.0,fuzzy
+"Indian Institute of Handloom Technology(IIHT), Varanasi",S-14554,indian institute of handloom technology varanasi,100.0,fuzzy
+"Indian Institute of Handloom Technology, Salem",C-56312,indian institute of handloom technology salem,100.0,fuzzy
+Indian Institute of Information Technology (IIIT) Nagpur,U-0841,indian institute of information technology nagpur,100.0,fuzzy
+Indian Institute of Information Technology (IIIT) Pune,U-0804,indian institute of information technology pune,100.0,fuzzy
+Indian Institute of Information Technology (IIIT) Ranchi,U-0840,indian institute of information technology ranchi,100.0,fuzzy
+"Indian Institute of Information Technology (IIIT), Sri City, Chittoor",U-0760,,100.0,forced
+"Indian Institute of Information Technology (IIIT)Kota, Rajasthan",U-0799,indian institute of information technology kota,100.0,fuzzy
+Indian Institute of Information Technology Bhagalpur,U-0953,indian institute of information technology bhagalpur,100.0,fuzzy
+Indian Institute of Information Technology Bhopal,U-1193,indian institute of information technology bhopal,100.0,fuzzy
+"Indian Institute of Information Technology Design & Manufacturing Kurnool, Andhra Pradesh",U-0863,indian institute of information technology design and manufacturing kurnool,100.0,fuzzy
+Indian Institute of Information Technology Guwahati,U-0795,indian institute of information technology guwahati,100.0,fuzzy
+Indian Institute of Information Technology Lucknow,U-0801,indian institute of information technology lucknow,100.0,fuzzy
+Indian Institute of Information Technology Manipur,U-0770,,100.0,forced
+"Indian Institute of Information Technology Srirangam, Tiruchirappalli",U-0754,,100.0,forced
+Indian Institute of Information Technology Surat,U-0954,indian institute of information technology surat,100.0,fuzzy
+Indian Institute of Information Technology Tiruchirappalli,U-0754,,100.0,forced
+Indian Institute of Information Technology(IIIT) Dharwad,U-0803,indian institute of information technology dharwad,100.0,fuzzy
+"Indian Institute of Information Technology(IIIT) Kalyani, West Bengal",U-0796,indian institute of information technology kalyani,100.0,fuzzy
+"Indian Institute of Information Technology(IIIT) Kilohrad, Sonepat, Haryana",U-0800,,100.0,forced
+Indian Institute of Information Technology(IIIT) Kottayam,U-0802,indian institute of information technology kottayam,100.0,fuzzy
+"Indian Institute of Information Technology(IIIT) Una, Himachal Pradesh",U-0797,indian institute of information technology una,100.0,fuzzy
+"Indian Institute of Information Technology(IIIT), Sri City, Chittoor District, Andhra Pradesh",U-0760,,100.0,forced
+"Indian Institute of Information Technology(IIIT), Sri City, Chittoor District, Andra Pradesh",U-0760,,100.0,forced
+"Indian Institute of Information Technology(IIIT), Vadodara, Gujrat",U-0798,indian institute of information technology vadodara,93.57798165137613,fuzzy
+"Indian Institute of Information Technology, Agartala",U-1158,indian institute of information technology agartala,100.0,fuzzy
+"Indian Institute of Information Technology, Allahabad",U-0516,indian institute of information technology allahabad,100.0,fuzzy
+"Indian Institute of Information Technology, Design & Manufacturing, Kancheepuram",U-0455,indian institute of information technology design and manufacturing kancheepuram,100.0,fuzzy
+"Indian Institute of Information Technology, Vadodara International Campus Diu (IIITVICD)",C-63929,indian institute of information technology vadodara international campus diu,100.0,fuzzy
+Indian Institute of Technology (BHU) Varanasi,U-0701,indian institute of technology varanasi,100.0,fuzzy
+Indian Institute of Technology (ISM) Dhanbad,U-0205,indian institute of technology dhanbad,100.0,fuzzy
+Indian Institute of Technology Bhilai,U-0946,indian institute of technology bhilai,100.0,fuzzy
+Indian Institute of Technology Bhubaneswar,U-0355,indian institute of technology bhubaneshwar,98.82352941176471,fuzzy
+Indian Institute of Technology Bombay,U-0306,,100.0,forced
+Indian Institute of Technology Delhi,U-0100,indian institute of technology delhi,100.0,fuzzy
+Indian Institute of Technology Dharwad,U-0899,indian institute of technology dharwad,100.0,fuzzy
+Indian Institute of Technology Gandhinagar,U-0139,indian institute of technology gandhinagar,100.0,fuzzy
+Indian Institute of Technology Goa,U-0907,indian institute of technology goa,100.0,fuzzy
+Indian Institute of Technology Guwahati,U-0053,indian institute of technology guwahati,100.0,fuzzy
+Indian Institute of Technology Hyderabad,U-0013,indian institute of technology hyderabad,100.0,fuzzy
+Indian Institute of Technology Indore,U-0273,indian institute of technology indore,100.0,fuzzy
+Indian Institute of Technology Jammu,U-0906,indian institute of technology jammu,100.0,fuzzy
+Indian Institute of Technology Jodhpur,U-0395,indian institute of technology jodhpur,100.0,fuzzy
+Indian Institute of Technology Kanpur,U-0517,indian institute of technology kanpur,100.0,fuzzy
+Indian Institute of Technology Kharagpur,U-0573,indian institute of technology kharagpur,100.0,fuzzy
+Indian Institute of Technology Madras,U-0456,,100.0,forced
+Indian Institute of Technology Mandi,U-0184,indian institute of technology mandi,100.0,fuzzy
+Indian Institute of Technology Palakkad,U-0878,indian institute of technology palakkad,100.0,fuzzy
+Indian Institute of Technology Patna,U-0064,indian institute of technology patna,100.0,fuzzy
+Indian Institute of Technology Roorkee,U-0560,indian institute of technology roorkee,100.0,fuzzy
+Indian Institute of Technology Ropar,U-0378,indian institute of technology ropar,100.0,fuzzy
+Indian Institute of Technology Tirupati,U-0844,indian institute of technology tirupati,100.0,fuzzy
+Indian School of Mines Dhanbad,U-0205,,100.0,forced
+"Indian institute of information technology, Raichur, Karnataka",U-1089,indian institute of information technology raichur,100.0,fuzzy
+"Institute of Chemical Technology, Mumbai: Indian Oil Odisha Campus, Bhubaneswar",,indian institute of technology bhubaneshwar khordha,74.01574803149606,unmatched
+"Institute of Engineering and Technology, Dr. H. S. Gour University. Sagar (A Central University)",U-0271,,100.0,forced
+"Institute of Infrastructure, Technology, Research and Management-Ahmedabad",U-0765,institute of infrastructure technology research and management ahmedabad,100.0,fuzzy
+"Institute of Technology, Guru Ghasidas Vishwavidyalaya (A Central University), Bilaspur, (C.G.)",U-0085,,100.0,forced
+"International Institute of Information Technology, Bhubaneswar",U-1032,international institute of information technology bhubaneshwar,99.1869918699187,fuzzy
+"International Institute of Information Technology, Naya Raipur",U-0970,,100.0,forced
+"J.K. Institute of Applied Physics & Technology, Department of Electronics & Communication, University of Allahabad- Allahabad",U-0548,,100.0,forced
+"Jawaharlal Nehru University, Delhi",U-0109,jawaharlal nehru university,100.0,fuzzy
+Malaviya National Institute of Technology Jaipur,U-0410,malviya national institute of technology jaipur,98.94736842105263,fuzzy
+Maulana Azad National Institute of Technology Bhopal,U-0284,maulana azad national institute of technology bhopal,100.0,fuzzy
+"Mizoram University, Aizawl",U-0345,mizoram university aizwal,96.0,fuzzy
+Motilal Nehru National Institute of Technology Allahabad,U-0530,motilal nehru national institute of technology allahabad,100.0,fuzzy
+"National Institute of Advanced Manufacturing Technology, Ranchi",U-1339,national institute of advanced manufacturing technology ranchi,100.0,fuzzy
+"National Institute of Electronics and Information Technology, Aurangabad (Maharashtra)",,national institute of electronics and information technology,91.6030534351145,unmatched
+"National Institute of Food Technology Entrepreneurship and Management, Kundli",U-0989,,100.0,forced
+"National Institute of Food Technology Entrepreneurship and Management, Sonepat, Haryana",U-0989,,100.0,forced
+"National Institute of Food Technology Entrepreneurship and Management, Thanjavur",U-1317,,100.0,forced
+"National Institute of Food Technology, Entrepreneurship and Management (NIFTEM) - Thanjavur",U-1317,,100.0,forced
+"National Institute of Foundry & Forge Technology, Hatia, Ranchi",,national institute of technology andhra pradesh,76.36363636363637,unmatched
+National Institute of Technology Agartala,U-0493,national institute of technology agartala,100.0,fuzzy
+National Institute of Technology Arunachal Pradesh,U-0615,national institute of technology arunachal pradesh,100.0,fuzzy
+National Institute of Technology Calicut,U-0263,national institute of technology calicut,100.0,fuzzy
+National Institute of Technology Delhi,U-0622,national institute of technology delhi,100.0,fuzzy
+National Institute of Technology Durgapur,U-0577,national institute of technology durgapur,100.0,fuzzy
+National Institute of Technology Goa,U-0620,national institute of technology goa,100.0,fuzzy
+National Institute of Technology Hamirpur,U-0189,national institute of technology hamirpur,100.0,fuzzy
+"National Institute of Technology Karnataka, Surathkal",U-0237,,100.0,forced
+National Institute of Technology Meghalaya,U-0619,national institute of technology meghalaya,100.0,fuzzy
+National Institute of Technology Nagaland,U-0618,national institute of technology nagaland,100.0,fuzzy
+National Institute of Technology Patna,U-0072,national institute of technology patna,100.0,fuzzy
+National Institute of Technology Puducherry,U-0621,national institute of technology puducherry,100.0,fuzzy
+National Institute of Technology Raipur,U-0092,national institute of technology raipur,100.0,fuzzy
+National Institute of Technology Sikkim,U-0614,national institute of technology sikkim,100.0,fuzzy
+"National Institute of Technology, Andhra Pradesh",U-0855,national institute of technology andhra pradesh,100.0,fuzzy
+"National Institute of Technology, Jamshedpur",U-0207,national institute of technology jamshedpur,100.0,fuzzy
+"National Institute of Technology, Kurukshetra",U-0172,national institute of technology kurukshetra,100.0,fuzzy
+"National Institute of Technology, Manipur",U-0613,national institute of technology manipur,100.0,fuzzy
+"National Institute of Technology, Mizoram",U-0617,national institute of technology mizoram,100.0,fuzzy
+"National Institute of Technology, Rourkela",U-0357,national institute of technology rourkela,100.0,fuzzy
+"National Institute of Technology, Silchar",U-0055,national institute of technology silchar,100.0,fuzzy
+"National Institute of Technology, Srinagar",U-0197,national institute of technology srinagar,100.0,fuzzy
+"National Institute of Technology, Tiruchirappalli",U-0467,national institute of technology tiruchirapalli,98.94736842105263,fuzzy
+"National Institute of Technology, Uttarakhand",U-0616,national institute of technology uttarakhand,100.0,fuzzy
+"National Institute of Technology, Warangal",U-0025,national institute of technology warangal,100.0,fuzzy
+"North Eastern Regional Institute of Science and Technology, Nirjuli-791109 (Itanagar),Arunachal Pradesh",U-0046,,100.0,forced
+"North-Eastern Hill University, Shillong",U-0341,north eastern hill university shillong,100.0,fuzzy
+"Pondicherry Engineering College, Puducherry",U-1245,,100.0,forced
+"Pt. Dwarka Prasad Mishra Indian Institute of Information Technology, Design & Manufacture Jabalpur",U-0286,,100.0,forced
+"Puducherry Technological University, Puducherry",U-1245,,100.0,forced
+"Punjab Engineering College, Chandigarh",U-0080,punjab engineering college chandigarh,100.0,fuzzy
+Sant Longowal Institute of Engineering and Technology,U-0384,,100.0,forced
+"Sardar Vallabhbhai National Institute of Technology, Surat",U-0149,sardar vallabhbhai national institute of technology surat,100.0,fuzzy
+"School of Engineering, Tezpur University, Napaam, Tezpur",U-0056,,100.0,forced
+"School of Planning & Architecture, Bhopal",U-0626,school of planning and architecture bhopal,100.0,fuzzy
+"School of Planning & Architecture, New Delhi",C-67969,school of planning and architecture,100.0,fuzzy
+School of Planning & Architecture: Vijayawada,U-0627,school of planning and architecture vijaywada,98.9010989010989,fuzzy
+"School of Studies of Engineering and Technology, Guru Ghasidas Vishwavidyalaya, Bilaspur",U-0085,,100.0,forced
+"Shri Mata Vaishno Devi University, Katra, Jammu & Kashmir",U-0201,,100.0,forced
+University of Hyderabad,U-0042,,100.0,forced
+"Visvesvaraya National Institute of Technology, Nagpur",U-0334,visvesvaraya national institute of technology nagpur,100.0,fuzzy
+"lndian Institute of Food Processing Technology, Thanjavur, Tamil Naidu.",,state institute of food processing technology lucknow,72.72727272727273,unmatched

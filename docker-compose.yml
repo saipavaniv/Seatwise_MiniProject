@@ -1,0 +1,12 @@
+# Optional: a local Postgres for Seatwise.   docker compose up -d
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: seatwise
+    ports: ["5432:5432"]
+    volumes: [seatwise-db:/var/lib/postgresql/data]
+volumes:
+  seatwise-db:

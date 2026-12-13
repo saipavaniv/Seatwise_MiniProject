@@ -1,0 +1,1071 @@
+{
+  "cycle": "2027 admissions",
+  "verifiedAt": "2026-12-11",
+  "note": "Compiled from the conducting bodies' notices as reported on 11 December 2026. Dates marked approx are the bodies' usual months, not yet announced. Admins can correct any date from /admin/exams; the page then shows the new 'last checked' date.",
+  "exams": [
+    {
+      "id": "jee-main",
+      "name": "JEE Main",
+      "full": "Joint Entrance Examination (Main)",
+      "body": "National Testing Agency (NTA)",
+      "website": "https://jeemain.nta.nic.in",
+      "scope": "National",
+      "streams": [
+        "PCM",
+        "PCMB"
+      ],
+      "courses": [
+        "btech-cse",
+        "btech-ece",
+        "btech-electrical",
+        "btech-mechanical",
+        "btech-civil",
+        "btech-chemical",
+        "btech-aerospace",
+        "btech-biotech",
+        "barch"
+      ],
+      "summary": "Admission to NITs, IIITs and other centrally funded institutes through JoSAA, and the qualifying step for JEE Advanced. Many state and private colleges also accept the score.",
+      "minGeneral": 75,
+      "minReserved": 65,
+      "reservedFor": [
+        "SC",
+        "ST"
+      ],
+      "marksBasis": "Class 12 aggregate",
+      "marksNote": "Needed to take an NIT, IIIT or GFTI seat. Being in the top 20 percentile of your board also counts. Anyone can sit the exam.",
+      "scoreKind": "rank",
+      "scoreLabel": "JEE Main rank (CRL)",
+      "predicts": true,
+      "events": [
+        {
+          "label": "Session 1 applications",
+          "kind": "apply",
+          "start": "2026-10-24",
+          "end": "2026-11-22"
+        },
+        {
+          "label": "Session 1 exam",
+          "kind": "exam",
+          "start": "2027-01-20",
+          "end": "2027-01-28"
+        },
+        {
+          "label": "Session 2 applications",
+          "kind": "apply",
+          "start": "2027-01-05",
+          "end": "2027-02-03"
+        },
+        {
+          "label": "Session 2 exam",
+          "kind": "exam",
+          "start": "2027-04",
+          "approx": true
+        }
+      ],
+      "sources": [
+        "https://jeemain.nta.nic.in",
+        "https://news.careers360.com/jee-main-2027-notification-out-registration-begins-jeemain-nta-nic-in-session-1-exam-dates-eligbility-registration-fee"
+      ]
+    },
+    {
+      "id": "jee-advanced",
+      "name": "JEE Advanced",
+      "full": "Joint Entrance Examination (Advanced)",
+      "body": "IIT Delhi for the Joint Admission Board",
+      "website": "https://jeeadv.ac.in",
+      "scope": "National",
+      "streams": [
+        "PCM",
+        "PCMB"
+      ],
+      "courses": [
+        "btech-cse",
+        "btech-ece",
+        "btech-electrical",
+        "btech-mechanical",
+        "btech-civil",
+        "btech-chemical",
+        "btech-aerospace",
+        "barch"
+      ],
+      "summary": "The only route into the IITs. Open to the top 2.5 lakh JEE Main candidates.",
+      "minGeneral": 75,
+      "minReserved": 65,
+      "reservedFor": [
+        "SC",
+        "ST"
+      ],
+      "marksBasis": "Class 12 aggregate",
+      "marksNote": "Needed to take an IIT seat, or be in the top 20 percentile of your board.",
+      "scoreKind": "rank",
+      "scoreLabel": "JEE Advanced rank",
+      "predicts": true,
+      "events": [
+        {
+          "label": "Applications",
+          "kind": "apply",
+          "start": "2027-04",
+          "approx": true
+        },
+        {
+          "label": "Exam",
+          "kind": "exam",
+          "start": "2027-05-23"
+        }
+      ],
+      "sources": [
+        "https://jeeadv.ac.in",
+        "https://www.deccanchronicle.com/amp/nation/iit-jee-advanced-exam-to-be-conducted-on-may-23-2027-iit-delhi-2004120"
+      ]
+    },
+    {
+      "id": "neet-ug",
+      "name": "NEET UG",
+      "full": "National Eligibility cum Entrance Test (Undergraduate)",
+      "body": "National Testing Agency (NTA)",
+      "website": "https://neet.nta.nic.in",
+      "scope": "National",
+      "streams": [
+        "PCB",
+        "PCMB"
+      ],
+      "courses": [
+        "mbbs",
+        "bds",
+        "ayush",
+        "bsc-nursing",
+        "bvsc"
+      ],
+      "summary": "Required for MBBS and BDS everywhere in India, and for AYUSH degrees (BAMS, BHMS, BUMS, BSMS).",
+      "minGeneral": 50,
+      "minReserved": 40,
+      "reservedFor": [
+        "OBC-NCL",
+        "SC",
+        "ST"
+      ],
+      "marksBasis": "Physics, Chemistry and Biology aggregate",
+      "marksNote": "45% for general-category candidates with a disability. English must be passed.",
+      "scoreKind": "marks",
+      "scoreLabel": "NEET score (out of 720)",
+      "scoreMax": 720,
+      "events": [
+        {
+          "label": "Applications",
+          "kind": "apply",
+          "start": "2027-02",
+          "end": "2027-03",
+          "approx": true
+        },
+        {
+          "label": "Exam",
+          "kind": "exam",
+          "start": "2027-05",
+          "approx": true
+        }
+      ],
+      "sources": [
+        "https://neet.nta.nic.in",
+        "https://www.esaral.com/neet/neet-eligibility-criteria/"
+      ]
+    },
+    {
+      "id": "cuet-ug",
+      "name": "CUET UG",
+      "full": "Common University Entrance Test (Undergraduate)",
+      "body": "National Testing Agency (NTA)",
+      "website": "https://cuet.nta.nic.in",
+      "scope": "National",
+      "streams": [
+        "PCM",
+        "PCB",
+        "PCMB",
+        "Commerce",
+        "Arts",
+        "Vocational"
+      ],
+      "courses": [
+        "bsc",
+        "bca",
+        "bcom",
+        "ba",
+        "bba",
+        "bsc-agri",
+        "bsc-ds",
+        "bjmc",
+        "bsc-psych"
+      ],
+      "summary": "Admission to all central universities, including Delhi University, and to many state, deemed and private universities. Open to every stream.",
+      "minGeneral": null,
+      "minReserved": null,
+      "marksBasis": null,
+      "marksNote": "NTA sets no minimum. Each university sets its own, often 40% to 60%.",
+      "scoreKind": "percentile",
+      "scoreLabel": "CUET percentile (best subject set)",
+      "events": [
+        {
+          "label": "Applications",
+          "kind": "apply",
+          "start": "2027-01",
+          "end": "2027-02",
+          "approx": true
+        },
+        {
+          "label": "Exam",
+          "kind": "exam",
+          "start": "2027-05",
+          "approx": true
+        }
+      ],
+      "sources": [
+        "https://cuet.nta.nic.in"
+      ]
+    },
+    {
+      "id": "bitsat",
+      "name": "BITSAT",
+      "full": "BITS Admission Test",
+      "body": "BITS Pilani",
+      "website": "https://www.bitsadmission.com",
+      "scope": "National",
+      "streams": [
+        "PCM",
+        "PCB",
+        "PCMB"
+      ],
+      "courses": [
+        "btech-cse",
+        "btech-ece",
+        "btech-electrical",
+        "btech-mechanical",
+        "btech-civil",
+        "btech-chemical",
+        "bpharm"
+      ],
+      "summary": "Admission to BITS Pilani, Goa and Hyderabad campuses.",
+      "minGeneral": 75,
+      "minReserved": 75,
+      "reservedFor": [],
+      "marksBasis": "Physics, Chemistry and Maths (or Biology) aggregate",
+      "marksNote": "Also at least 60% in each of the three subjects. No category relaxation.",
+      "scoreKind": "marks",
+      "scoreLabel": "BITSAT score",
+      "events": [
+        {
+          "label": "Applications",
+          "kind": "apply",
+          "start": "2026-12",
+          "end": "2027-03",
+          "approx": true
+        },
+        {
+          "label": "Session 1 exam",
+          "kind": "exam",
+          "start": "2027-04",
+          "approx": true
+        },
+        {
+          "label": "Session 2 exam",
+          "kind": "exam",
+          "start": "2027-05",
+          "approx": true
+        }
+      ],
+      "sources": [
+        "https://admissions.bits-pilani.ac.in/FD/BITSAT_eligibility.html"
+      ]
+    },
+    {
+      "id": "viteee",
+      "name": "VITEEE",
+      "full": "VIT Engineering Entrance Examination",
+      "body": "Vellore Institute of Technology",
+      "website": "https://viteee.vit.ac.in",
+      "scope": "National",
+      "streams": [
+        "PCM",
+        "PCB",
+        "PCMB"
+      ],
+      "courses": [
+        "btech-cse",
+        "btech-ece",
+        "btech-electrical",
+        "btech-mechanical",
+        "btech-civil",
+        "btech-chemical",
+        "btech-aerospace",
+        "btech-biotech"
+      ],
+      "summary": "Admission to B.Tech at VIT Vellore, Chennai, Bhopal and Amaravati.",
+      "minGeneral": 60,
+      "minReserved": 50,
+      "reservedFor": [
+        "SC",
+        "ST"
+      ],
+      "marksBasis": "Physics, Chemistry and Maths (or Biology) aggregate",
+      "marksNote": "Also at least 50% in Maths (or Biology). 50% aggregate also applies to students from J&K, Ladakh and the North-East.",
+      "scoreKind": "rank",
+      "scoreLabel": "VITEEE rank",
+      "events": [
+        {
+          "label": "Applications",
+          "kind": "apply",
+          "start": "2026-10",
+          "end": "2027-03",
+          "approx": true
+        },
+        {
+          "label": "Exam",
+          "kind": "exam",
+          "start": "2027-04",
+          "end": "2027-05",
+          "approx": true
+        }
+      ],
+      "sources": [
+        "https://viteee.vit.ac.in"
+      ]
+    },
+    {
+      "id": "srmjeee",
+      "name": "SRMJEEE",
+      "full": "SRM Joint Engineering Entrance Examination",
+      "body": "SRM Institute of Science and Technology",
+      "website": "https://www.srmist.edu.in",
+      "scope": "National",
+      "streams": [
+        "PCM",
+        "PCB",
+        "PCMB"
+      ],
+      "courses": [
+        "btech-cse",
+        "btech-ece",
+        "btech-electrical",
+        "btech-mechanical",
+        "btech-civil",
+        "btech-chemical",
+        "btech-aerospace",
+        "btech-biotech"
+      ],
+      "summary": "Admission to B.Tech at SRM's campuses in Chennai, Delhi NCR and Andhra Pradesh. Taken online from home.",
+      "minGeneral": 50,
+      "minReserved": 50,
+      "reservedFor": [],
+      "marksBasis": "Physics, Chemistry and Maths aggregate",
+      "marksNote": "50% to 60% depending on the campus and programme. Biotech, biomedical and genetic engineering need 60%. Check SRM's site for your campus.",
+      "scoreKind": "rank",
+      "scoreLabel": "SRMJEEE rank",
+      "events": [
+        {
+          "label": "Phase 1 applications",
+          "kind": "apply",
+          "start": "2026-11-04",
+          "end": "2027-04-02"
+        },
+        {
+          "label": "Phase 1 exam",
+          "kind": "exam",
+          "start": "2027-04-17",
+          "end": "2027-04-18"
+        },
+        {
+          "label": "Phase 2 applications",
+          "kind": "apply",
+          "start": "2026-11-04",
+          "end": "2027-06-04"
+        },
+        {
+          "label": "Phase 2 exam",
+          "kind": "exam",
+          "start": "2027-06-19",
+          "end": "2027-06-20"
+        }
+      ],
+      "sources": [
+        "https://news.careers360.com/srmjeee-2027-registration-begins-srmist-edu-in-btech-admission-phase-wise-exam-date-application-fee-eligibility",
+        "https://www.srmist.edu.in"
+      ]
+    },
+    {
+      "id": "met",
+      "name": "MET",
+      "full": "Manipal Entrance Test",
+      "body": "Manipal Academy of Higher Education",
+      "website": "https://manipal.edu/met",
+      "scope": "National",
+      "streams": [
+        "PCM",
+        "PCB",
+        "PCMB"
+      ],
+      "courses": [
+        "btech-cse",
+        "btech-ece",
+        "btech-electrical",
+        "btech-mechanical",
+        "btech-civil",
+        "btech-chemical",
+        "btech-aerospace",
+        "btech-biotech",
+        "bpharm"
+      ],
+      "summary": "Admission to B.Tech at MIT Manipal, MIT Bengaluru, Manipal University Jaipur and SMIT Sikkim. Merit is usually half the test and half Class 12 marks.",
+      "minGeneral": 50,
+      "minReserved": 45,
+      "reservedFor": [
+        "SC",
+        "ST"
+      ],
+      "marksBasis": "Physics, Chemistry and Maths aggregate",
+      "marksNote": null,
+      "scoreKind": "rank",
+      "scoreLabel": "MET rank",
+      "events": [
+        {
+          "label": "Phase 1 applications",
+          "kind": "apply",
+          "start": "2026-10-19",
+          "end": "2027-03-15"
+        },
+        {
+          "label": "Phase 1 exam",
+          "kind": "exam",
+          "start": "2027-04",
+          "approx": true
+        },
+        {
+          "label": "Phase 2 exam",
+          "kind": "exam",
+          "start": "2027-05",
+          "approx": true
+        }
+      ],
+      "sources": [
+        "https://manipal.edu/met",
+        "https://news.careers360.com/met-2027-application-form-begins-manipal-edu-manipal-academy-registration-last-date-fees-eligibility-exam-date"
+      ]
+    },
+    {
+      "id": "comedk",
+      "name": "COMEDK UGET",
+      "full": "COMEDK Undergraduate Entrance Test",
+      "body": "Consortium of Medical, Engineering and Dental Colleges of Karnataka",
+      "website": "https://www.comedk.org",
+      "scope": "Karnataka (open to all India)",
+      "streams": [
+        "PCM",
+        "PCMB"
+      ],
+      "courses": [
+        "btech-cse",
+        "btech-ece",
+        "btech-electrical",
+        "btech-mechanical",
+        "btech-civil",
+        "btech-chemical",
+        "btech-aerospace",
+        "btech-biotech"
+      ],
+      "summary": "Admission to around 150 private engineering colleges in Karnataka. Students from any state can apply.",
+      "minGeneral": 45,
+      "minReserved": 40,
+      "reservedFor": [
+        "SC",
+        "ST",
+        "OBC-NCL"
+      ],
+      "marksBasis": "Physics, Chemistry and Maths aggregate",
+      "marksNote": "40% applies to SC, ST and OBC candidates of Karnataka.",
+      "scoreKind": "rank",
+      "scoreLabel": "COMEDK rank",
+      "events": [
+        {
+          "label": "Applications",
+          "kind": "apply",
+          "start": "2027-02",
+          "end": "2027-03",
+          "approx": true
+        },
+        {
+          "label": "Exam",
+          "kind": "exam",
+          "start": "2027-05",
+          "approx": true
+        }
+      ],
+      "sources": [
+        "https://www.comedk.org"
+      ]
+    },
+    {
+      "id": "mht-cet",
+      "name": "MHT CET",
+      "full": "Maharashtra Common Entrance Test",
+      "body": "State CET Cell, Maharashtra",
+      "website": "https://cetcell.mahacet.org",
+      "scope": "Maharashtra",
+      "homeState": "Maharashtra",
+      "streams": [
+        "PCM",
+        "PCB",
+        "PCMB"
+      ],
+      "courses": [
+        "btech-cse",
+        "btech-ece",
+        "btech-electrical",
+        "btech-mechanical",
+        "btech-civil",
+        "btech-chemical",
+        "bpharm",
+        "bsc-agri"
+      ],
+      "summary": "Admission to engineering, pharmacy and agriculture colleges in Maharashtra. Two attempts; the better score counts.",
+      "minGeneral": 45,
+      "minReserved": 40,
+      "reservedFor": [
+        "EWS",
+        "OBC-NCL",
+        "SC",
+        "ST"
+      ],
+      "marksBasis": "Physics, Chemistry and Maths (or Biology) aggregate",
+      "marksNote": "40% applies to reserved-category and EWS candidates from Maharashtra.",
+      "scoreKind": "percentile",
+      "scoreLabel": "MHT CET percentile",
+      "events": [
+        {
+          "label": "PCB attempt 1",
+          "kind": "exam",
+          "start": "2027-04-08",
+          "end": "2027-04-13"
+        },
+        {
+          "label": "PCM attempt 1",
+          "kind": "exam",
+          "start": "2027-04-16",
+          "end": "2027-04-26"
+        },
+        {
+          "label": "PCB attempt 2",
+          "kind": "exam",
+          "start": "2027-05-06",
+          "end": "2027-05-08"
+        },
+        {
+          "label": "PCM attempt 2",
+          "kind": "exam",
+          "start": "2027-05-10",
+          "end": "2027-05-15"
+        }
+      ],
+      "sources": [
+        "https://cetcell.mahacet.org",
+        "https://admission.aglasem.com/sant-gadge-baba-amravati-university-admission"
+      ]
+    },
+    {
+      "id": "kcet",
+      "name": "KCET",
+      "full": "Karnataka Common Entrance Test (UGCET)",
+      "body": "Karnataka Examinations Authority",
+      "website": "https://cetonline.karnataka.gov.in/kea",
+      "scope": "Karnataka",
+      "homeState": "Karnataka",
+      "streams": [
+        "PCM",
+        "PCB",
+        "PCMB"
+      ],
+      "courses": [
+        "btech-cse",
+        "btech-ece",
+        "btech-electrical",
+        "btech-mechanical",
+        "btech-civil",
+        "btech-chemical",
+        "bpharm",
+        "bsc-nursing",
+        "bsc-agri"
+      ],
+      "summary": "Government-quota seats in Karnataka's engineering, pharmacy and allied colleges. Engineering rank is half the test and half PUC marks.",
+      "minGeneral": 45,
+      "minReserved": 40,
+      "reservedFor": [
+        "SC",
+        "ST",
+        "OBC-NCL"
+      ],
+      "marksBasis": "Physics, Chemistry and Maths aggregate",
+      "marksNote": "40% applies to reserved categories of Karnataka.",
+      "scoreKind": "rank",
+      "scoreLabel": "KCET rank",
+      "events": [
+        {
+          "label": "Applications",
+          "kind": "apply",
+          "start": "2027-01",
+          "end": "2027-02",
+          "approx": true
+        },
+        {
+          "label": "Exam",
+          "kind": "exam",
+          "start": "2027-04",
+          "approx": true
+        }
+      ],
+      "sources": [
+        "https://cetonline.karnataka.gov.in/kea"
+      ]
+    },
+    {
+      "id": "tg-eapcet",
+      "name": "TG EAPCET",
+      "full": "Telangana Engineering, Agriculture and Pharmacy Common Entrance Test",
+      "body": "JNTU Hyderabad for TGCHE",
+      "website": "https://eapcet.tgche.ac.in",
+      "scope": "Telangana",
+      "homeState": "Telangana",
+      "streams": [
+        "PCM",
+        "PCB",
+        "PCMB"
+      ],
+      "courses": [
+        "btech-cse",
+        "btech-ece",
+        "btech-electrical",
+        "btech-mechanical",
+        "btech-civil",
+        "btech-chemical",
+        "bpharm",
+        "bsc-agri"
+      ],
+      "summary": "Admission to engineering, agriculture and pharmacy colleges in Telangana.",
+      "minGeneral": 45,
+      "minReserved": 40,
+      "reservedFor": [
+        "SC",
+        "ST",
+        "OBC-NCL"
+      ],
+      "marksBasis": "Group subjects aggregate (MPC or BiPC)",
+      "marksNote": null,
+      "scoreKind": "rank",
+      "scoreLabel": "TG EAPCET rank",
+      "events": [
+        {
+          "label": "Applications",
+          "kind": "apply",
+          "start": "2027-02",
+          "end": "2027-04",
+          "approx": true
+        },
+        {
+          "label": "Exam",
+          "kind": "exam",
+          "start": "2027-05",
+          "approx": true
+        }
+      ],
+      "sources": [
+        "https://eapcet.tgche.ac.in"
+      ]
+    },
+    {
+      "id": "ap-eapcet",
+      "name": "AP EAPCET",
+      "full": "Andhra Pradesh Engineering, Agriculture and Pharmacy Common Entrance Test",
+      "body": "JNTU Kakinada for APSCHE",
+      "website": "https://cets.apsche.ap.gov.in",
+      "scope": "Andhra Pradesh",
+      "homeState": "Andhra Pradesh",
+      "streams": [
+        "PCM",
+        "PCB",
+        "PCMB"
+      ],
+      "courses": [
+        "btech-cse",
+        "btech-ece",
+        "btech-electrical",
+        "btech-mechanical",
+        "btech-civil",
+        "btech-chemical",
+        "bpharm",
+        "bsc-agri"
+      ],
+      "summary": "Admission to engineering, agriculture and pharmacy colleges in Andhra Pradesh.",
+      "minGeneral": 45,
+      "minReserved": 40,
+      "reservedFor": [
+        "SC",
+        "ST",
+        "OBC-NCL"
+      ],
+      "marksBasis": "Group subjects aggregate (MPC or BiPC)",
+      "marksNote": null,
+      "scoreKind": "rank",
+      "scoreLabel": "AP EAPCET rank",
+      "events": [
+        {
+          "label": "Applications",
+          "kind": "apply",
+          "start": "2027-02",
+          "end": "2027-03",
+          "approx": true
+        },
+        {
+          "label": "Exam",
+          "kind": "exam",
+          "start": "2027-05",
+          "approx": true
+        }
+      ],
+      "sources": [
+        "https://cets.apsche.ap.gov.in"
+      ]
+    },
+    {
+      "id": "wbjee",
+      "name": "WBJEE",
+      "full": "West Bengal Joint Entrance Examination",
+      "body": "West Bengal Joint Entrance Examinations Board",
+      "website": "https://wbjeeb.nic.in",
+      "scope": "West Bengal",
+      "homeState": "West Bengal",
+      "streams": [
+        "PCM",
+        "PCB",
+        "PCMB"
+      ],
+      "courses": [
+        "btech-cse",
+        "btech-ece",
+        "btech-electrical",
+        "btech-mechanical",
+        "btech-civil",
+        "btech-chemical",
+        "bpharm"
+      ],
+      "summary": "Admission to engineering, pharmacy and architecture colleges in West Bengal, including Jadavpur University.",
+      "minGeneral": 45,
+      "minReserved": 40,
+      "reservedFor": [
+        "SC",
+        "ST",
+        "OBC-NCL"
+      ],
+      "marksBasis": "Physics, Chemistry and Maths aggregate",
+      "marksNote": "Jadavpur University asks for 60%. At least 30% in English.",
+      "scoreKind": "rank",
+      "scoreLabel": "WBJEE rank",
+      "events": [
+        {
+          "label": "Applications",
+          "kind": "apply",
+          "start": "2027-03",
+          "end": "2027-04",
+          "approx": true
+        },
+        {
+          "label": "Exam",
+          "kind": "exam",
+          "start": "2027-05",
+          "approx": true
+        }
+      ],
+      "sources": [
+        "https://wbjeeb.nic.in"
+      ]
+    },
+    {
+      "id": "keam",
+      "name": "KEAM",
+      "full": "Kerala Engineering Architecture Medical",
+      "body": "Commissioner for Entrance Examinations, Kerala",
+      "website": "https://cee.kerala.gov.in",
+      "scope": "Kerala",
+      "homeState": "Kerala",
+      "streams": [
+        "PCM",
+        "PCMB"
+      ],
+      "courses": [
+        "btech-cse",
+        "btech-ece",
+        "btech-electrical",
+        "btech-mechanical",
+        "btech-civil",
+        "btech-chemical",
+        "bpharm"
+      ],
+      "summary": "Admission to engineering and pharmacy colleges in Kerala. Rank is half the test and half Plus Two marks.",
+      "minGeneral": 45,
+      "minReserved": 40,
+      "reservedFor": [
+        "SC",
+        "ST"
+      ],
+      "marksBasis": "Physics, Chemistry and Maths aggregate",
+      "marksNote": null,
+      "scoreKind": "rank",
+      "scoreLabel": "KEAM rank",
+      "events": [
+        {
+          "label": "Applications",
+          "kind": "apply",
+          "start": "2027-01",
+          "end": "2027-02",
+          "approx": true
+        },
+        {
+          "label": "Exam",
+          "kind": "exam",
+          "start": "2027-04",
+          "approx": true
+        }
+      ],
+      "sources": [
+        "https://cee.kerala.gov.in"
+      ]
+    },
+    {
+      "id": "nata",
+      "name": "NATA",
+      "full": "National Aptitude Test in Architecture",
+      "body": "Council of Architecture",
+      "website": "https://www.nata.in",
+      "scope": "National",
+      "streams": [
+        "PCM",
+        "PCMB"
+      ],
+      "courses": [
+        "barch"
+      ],
+      "summary": "Accepted by most B.Arch colleges in India. Has a drawing part and an aptitude part.",
+      "minGeneral": 50,
+      "minReserved": 50,
+      "reservedFor": [],
+      "marksBasis": "Class 12 aggregate, and Physics, Chemistry and Maths",
+      "marksNote": "Maths must be a subject in Class 12. Some colleges relax this to 45% for reserved categories.",
+      "scoreKind": "marks",
+      "scoreLabel": "NATA score (out of 200)",
+      "scoreMax": 200,
+      "events": [
+        {
+          "label": "Applications open",
+          "kind": "apply",
+          "start": "2027-03",
+          "approx": true
+        },
+        {
+          "label": "Tests",
+          "kind": "exam",
+          "start": "2027-04",
+          "end": "2027-06",
+          "approx": true
+        }
+      ],
+      "sources": [
+        "https://www.nata.in"
+      ]
+    },
+    {
+      "id": "clat",
+      "name": "CLAT",
+      "full": "Common Law Admission Test",
+      "body": "Consortium of National Law Universities",
+      "website": "https://consortiumofnlus.ac.in",
+      "scope": "National",
+      "streams": [
+        "PCM",
+        "PCB",
+        "PCMB",
+        "Commerce",
+        "Arts",
+        "Vocational"
+      ],
+      "courses": [
+        "ballb"
+      ],
+      "summary": "Admission to the 5-year integrated law degree at the National Law Universities. Any stream can apply. Held in December for the next year's batch.",
+      "minGeneral": 45,
+      "minReserved": 40,
+      "reservedFor": [
+        "SC",
+        "ST"
+      ],
+      "marksBasis": "Class 12 aggregate",
+      "marksNote": null,
+      "scoreKind": "rank",
+      "scoreLabel": "CLAT rank",
+      "events": [
+        {
+          "label": "Applications",
+          "kind": "apply",
+          "start": "2026-08-03",
+          "end": "2026-10-31"
+        },
+        {
+          "label": "Exam",
+          "kind": "exam",
+          "start": "2026-12-06"
+        },
+        {
+          "label": "CLAT 2028 applications",
+          "kind": "apply",
+          "start": "2027-08",
+          "approx": true
+        },
+        {
+          "label": "CLAT 2028 exam",
+          "kind": "exam",
+          "start": "2027-12",
+          "approx": true
+        }
+      ],
+      "sources": [
+        "https://consortiumofnlus.ac.in",
+        "https://www.pw.live/law/exams/clat-2027"
+      ]
+    },
+    {
+      "id": "nchm-jee",
+      "name": "NCHM JEE",
+      "full": "National Council for Hotel Management Joint Entrance Examination",
+      "body": "National Testing Agency (NTA)",
+      "website": "https://exams.nta.nic.in/NCHM",
+      "scope": "National",
+      "streams": [
+        "PCM",
+        "PCB",
+        "PCMB",
+        "Commerce",
+        "Arts",
+        "Vocational"
+      ],
+      "courses": [
+        "bsc-hha"
+      ],
+      "summary": "Admission to B.Sc Hospitality and Hotel Administration at the Institutes of Hotel Management. Any stream can apply.",
+      "minGeneral": null,
+      "minReserved": null,
+      "marksBasis": null,
+      "marksNote": "Pass Class 12 with English as a subject. No minimum percentage.",
+      "scoreKind": "rank",
+      "scoreLabel": "NCHM JEE rank",
+      "events": [
+        {
+          "label": "Applications",
+          "kind": "apply",
+          "start": "2026-12",
+          "end": "2027-03",
+          "approx": true
+        },
+        {
+          "label": "Exam",
+          "kind": "exam",
+          "start": "2027-04",
+          "approx": true
+        }
+      ],
+      "sources": [
+        "https://exams.nta.nic.in/NCHM"
+      ]
+    },
+    {
+      "id": "nift",
+      "name": "NIFT",
+      "full": "NIFT Entrance Examination",
+      "body": "National Testing Agency for NIFT",
+      "website": "https://exams.nta.nic.in/niftee",
+      "scope": "National",
+      "streams": [
+        "PCM",
+        "PCB",
+        "PCMB",
+        "Commerce",
+        "Arts",
+        "Vocational"
+      ],
+      "courses": [
+        "bdes"
+      ],
+      "summary": "Admission to B.Des and B.FTech at the National Institutes of Fashion Technology. B.Des is open to any stream; B.FTech needs Physics, Chemistry and Maths.",
+      "minGeneral": null,
+      "minReserved": null,
+      "marksBasis": null,
+      "marksNote": "Pass Class 12. No minimum percentage.",
+      "scoreKind": "rank",
+      "scoreLabel": "NIFT rank",
+      "events": [
+        {
+          "label": "Applications",
+          "kind": "apply",
+          "start": "2026-10-16",
+          "end": "2026-11-24"
+        },
+        {
+          "label": "Written test",
+          "kind": "exam",
+          "start": "2027-01-10"
+        }
+      ],
+      "sources": [
+        "https://exams.nta.nic.in/niftee",
+        "https://www.deccanherald.com/education/nift-entrance-exam-2027-nta-opens-registration-window-apply-by-november-16-4189801"
+      ]
+    },
+    {
+      "id": "ipmat",
+      "name": "IPMAT Indore",
+      "full": "Integrated Programme in Management Aptitude Test",
+      "body": "IIM Indore",
+      "website": "https://www.iimidr.ac.in",
+      "scope": "National",
+      "streams": [
+        "PCM",
+        "PCB",
+        "PCMB",
+        "Commerce",
+        "Arts",
+        "Vocational"
+      ],
+      "courses": [
+        "bba"
+      ],
+      "summary": "Admission to the 5-year integrated BBA + MBA at IIM Indore. IIM Ranchi, Shillong and others also use the score.",
+      "minGeneral": null,
+      "minReserved": null,
+      "marksBasis": null,
+      "marksNote": "IIM Indore sets no minimum percentage. IIM Ranchi, Rohtak and Shillong ask for 60% in Class 10 and 12 (55% for SC, ST and PwD).",
+      "scoreKind": "rank",
+      "scoreLabel": "IPMAT rank",
+      "events": [
+        {
+          "label": "Applications",
+          "kind": "apply",
+          "start": "2027-02",
+          "end": "2027-03",
+          "approx": true
+        },
+        {
+          "label": "Exam",
+          "kind": "exam",
+          "start": "2027-04-24"
+        }
+      ],
+      "sources": [
+        "https://www.iimidr.ac.in",
+        "https://www.pw.live/ipmat/exams/ipmat-indore-2027"
+      ]
+    }
+  ]
+}
