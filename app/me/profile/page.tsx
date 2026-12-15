@@ -9,6 +9,7 @@ import { Table, Td, Th } from "@/components/ui/table";
 import { requireRole } from "@/lib/auth/guards";
 import type { Stream } from "@/lib/courses";
 import { db } from "@/lib/db";
+import { decryptField } from "@/lib/field-crypto";
 import { examCatalog } from "@/lib/exams-server";
 import { STATES } from "@/lib/recommend/branches";
 import { fmtDate } from "@/lib/utils";
@@ -29,7 +30,7 @@ export default async function Profile({ searchParams }: { searchParams: Promise<
     exams: sp.exams.map((e) => ({ examId: e.examId, status: e.status as "planning" | "appeared" | "result", score: e.score ?? undefined })),
     jeeMainPercentile: sp.jeeMainPercentile ?? undefined, categoryRank: sp.categoryRank ?? undefined, courses: sp.courses, states: sp.states,
     ownershipPref: sp.ownershipPref as "any" | "government" | "private", budgetInr: sp.budgetInr ?? undefined, wantsScholarship: sp.wantsScholarship,
-    phone: sp.phone ?? "", city: sp.city ?? "", aboutMe: sp.aboutMe ?? "",
+    phone: decryptField(sp.phone, user.id) ?? "", city: sp.city ?? "", aboutMe: sp.aboutMe ?? "",
   };
   return (
     <div className="space-y-6">

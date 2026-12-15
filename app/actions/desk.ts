@@ -53,6 +53,8 @@ export async function sendOffers(input: z.input<typeof SendOffers>) {
   const parsed = SendOffers.safeParse(input);
   if (!parsed.success) return { ok: false as const, error: parsed.error.issues[0]?.message ?? "Check the form." };
   const d = parsed.data;
+  if (institution.offersPausedUntil && institution.offersPausedUntil > new Date())
+    return { ok: false as const, error: `Offers are paused until ${institution.offersPausedUntil.toLocaleDateString("en-IN", { day: "numeric", month: "short" })} after student complaints. Read the warning on your Overview page.` };
   const respect = await respectScore(institution.id);
   if (respect.paused) return { ok: false as const, error: "Offers are paused: too many students marked recent contacts as pushy or spam. Contact Seatwise support." };
   const weekCount = await db.offer.count({ where: { institutionId: institution.id, createdAt: { gte: new Date(Date.now() - 7 * 86_400_000) } } });
@@ -185,4 +187,15 @@ export async function saveProgramme(form: FormData) {
 export async function creditsSnapshot() {
   const { institution } = await requireInstitution();
   return { balance: await creditBalance(institution.id) };
+}
+
+/** A college member confirms they have read an anonymous warning from Seatwise. */
+export async function acknowledgeWarning(warningId: string) {
+  const { user, institution } = await requireInstitution();
+  const w = await db.collegeWarning.findFirst({ where: { id: warningId, institutionId: institution.id } });
+  if (!w) return { ok: false as const };
+  await db.collegeWarning.update({ where: { id: w.id }, data: { acknowledgedAt: new Date() } });
+  await audit(user.id, "warning.acknowledged", "CollegeWarning", w.id);
+  revalidatePath("/desk", "layout");
+  return { ok: true as const };
 }

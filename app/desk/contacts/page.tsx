@@ -7,6 +7,7 @@ import { Table, Td, Th } from "@/components/ui/table";
 import { requireInstitution } from "@/lib/auth/guards";
 import { creditBalance } from "@/lib/credits";
 import { db } from "@/lib/db";
+import { decryptField } from "@/lib/field-crypto";
 import { fmtDate, fmtDateTime } from "@/lib/utils";
 
 const code = (id: string) => "SW-" + createHash("sha256").update(id).digest("hex").slice(0, 6).toUpperCase();
@@ -68,7 +69,7 @@ export default async function DeskContacts() {
                     <Td className="text-xs leading-relaxed">
                       {live ? (
                         <>
-                          {f.has("phone") && s.phone ? <div className="num">{s.phone}</div> : null}
+                          {f.has("phone") && s.phone ? <div className="num">{decryptField(s.phone, c.studentId)}</div> : null}
                           {f.has("email") ? <div>{s.user.email}</div> : null}
                           {f.has("city") ? <div className="text-muted">{[s.city, s.homeState].filter(Boolean).join(", ")}</div> : null}
                         </>

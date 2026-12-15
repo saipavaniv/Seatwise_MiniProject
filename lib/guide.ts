@@ -3,11 +3,15 @@
  * Pure: the page gathers the data, this decides what to say.
  */
 import { eligibility, examsYouCanStillTake, fmtWindow, timeline, type ExamLite } from "./exams";
+import { maskEmail } from "./privacy";
 
 export type GuideInput = {
   isMinor: boolean;
   guardianApproved: boolean;
   guardianEmail: string | null;
+  /** When the approval email last went out (null: not sent yet), and whether this server can send email at all. */
+  guardianSentAt?: Date | null;
+  emailReady?: boolean;
   discoverable: boolean;
   visibleSince: Date | null;
   class12Percent: number | null;
@@ -51,7 +55,18 @@ export function guide(g: GuideInput) {
   const awaitingResult = mine.find((m) => m.score == null && m.exam.scoreKind && hasHeldExam(m.exam, now));
 
   if (g.isMinor && !g.guardianApproved)
-    next = { tone: "accent", title: "Waiting for your parent or guardian", body: g.guardianEmail ? `We sent an approval link to ${g.guardianEmail}. Colleges can see you once they approve. You can still explore and check exams.` : "Add a parent's email in Privacy so they can approve. Until then colleges cannot see you.", cta: { label: g.guardianEmail ? "Send the link again" : "Add their email", href: g.guardianEmail ? "#guardian" : "/me/privacy" } };
+    next = {
+      tone: "accent",
+      title: "Waiting for your parent or guardian",
+      body: !g.guardianEmail
+        ? "Add a parent's email in Privacy so they can approve. Until then colleges cannot see you."
+        : g.guardianSentAt
+          ? `We emailed an approval link to ${maskEmail(g.guardianEmail)}. Only they can approve; colleges can see you once they do. You can still explore and check exams.`
+          : g.emailReady === false
+            ? "We could not email your parent yet because email is not set up on this site. Seatwise support will contact them; meanwhile you can explore and check exams."
+            : `The approval email to ${maskEmail(g.guardianEmail)} has not gone out yet. Send it again, or check the address in Privacy.`,
+      cta: { label: g.guardianEmail ? "Send the link again" : "Add their email", href: g.guardianEmail ? "#guardian" : "/me/privacy" },
+    };
   else if (!g.discoverable)
     next = { tone: "brand", title: "Let colleges find you", body: "Your profile is hidden, so colleges cannot send you offers. Turning it on shows them your marks band and courses, never your name or number.", cta: { label: "Turn on", href: "/me/privacy" } };
   else if (g.openOffers > 0)

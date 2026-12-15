@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 
-import { unlockContacts, withdrawOffer } from "@/app/actions/desk";
+import { acknowledgeWarning, unlockContacts, withdrawOffer } from "@/app/actions/desk";
 import { Button } from "@/components/ui/button";
 
 export function UnlockButton({ consentIds, label }: { consentIds: string[]; label: string }) {
@@ -24,4 +24,9 @@ export function UnlockButton({ consentIds, label }: { consentIds: string[]; labe
 export function WithdrawOfferButton({ id }: { id: string }) {
   const [pending, start] = useTransition();
   return <button disabled={pending} onClick={() => start(() => withdrawOffer(id))} className="text-xs text-muted underline underline-offset-2 hover:text-danger">Withdraw</button>;
+}
+
+export function AcknowledgeWarning({ id }: { id: string }) {
+  const [pending, start] = useTransition();
+  return <Button size="sm" variant="secondary" disabled={pending} onClick={() => start(async () => { await acknowledgeWarning(id); })}>{pending ? "…" : "I have read this"}</Button>;
 }

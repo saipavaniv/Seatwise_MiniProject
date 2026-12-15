@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState, useTransition } from "react";
 
 import { markOfferSeen, respondToOffer } from "@/app/actions/student";
+import { ReportCollege } from "@/components/student/report-college";
 import { Prov, Tag } from "@/components/ui/bits";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/field";
@@ -11,7 +12,7 @@ import { cn, fmtDate, fmtInr } from "@/lib/utils";
 
 export type WalletOffer = {
   id: string; kind: string; status: string; message: string; scholarshipInr: number; netFeeInr: number | null; createdAt: string; expiresAt: string;
-  institution: { name: string; slug: string; state: string; nirfRank: number | null; josaaType: string | null };
+  institution: { id: string; name: string; slug: string; state: string; nirfRank: number | null; josaaType: string | null };
   programme: { branch: string; degreeShort: string | null; lastClosing: number | null } | null;
 };
 
@@ -57,7 +58,7 @@ export function OfferWallet({ offers, defaultFields }: { offers: WalletOffer[]; 
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           {open.map((o) => (
-            <article key={o.id} id={o.id} className="flex flex-col rounded-lg border border-rule bg-paper">
+            <article key={o.id} id={o.id} className="sw-lift flex flex-col rounded-lg border border-rule bg-paper">
               <div className="flex items-start justify-between gap-3 border-b border-rule px-4 py-3">
                 <div>
                   <Tag tone={o.kind === "OFFER" ? "accent" : "info"}>{o.kind === "OFFER" ? "Offer" : "Shortlisted you"}</Tag>
@@ -83,7 +84,10 @@ export function OfferWallet({ offers, defaultFields }: { offers: WalletOffer[]; 
                   <Button size="sm" onClick={() => setSheet(o)}>{o.kind === "OFFER" ? "Accept and share" : "Yes, share my details"}</Button>
                 </div>
               </div>
-              <div className="px-4 pb-3"><Prov kind="college" /> <span className="ml-1 text-[11px] text-subtle">Fees and scholarship as stated by the college. Confirm in their admission letter.</span></div>
+              <div className="flex flex-wrap items-start justify-between gap-2 px-4 pb-3">
+                <div><Prov kind="college" /> <span className="ml-1 text-[11px] text-subtle">Fees and scholarship as stated by the college. Confirm in their admission letter.</span></div>
+                <ReportCollege institutionId={o.institution.id} offerId={o.id} collegeName={o.institution.name} />
+              </div>
             </article>
           ))}
         </div>

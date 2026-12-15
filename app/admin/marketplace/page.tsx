@@ -2,6 +2,7 @@ import { PageHeader, Panel, Tag } from "@/components/ui/bits";
 import { Table, Td, Th } from "@/components/ui/table";
 import { requireRole } from "@/lib/auth/guards";
 import { db } from "@/lib/db";
+import { maskEmail } from "@/lib/privacy";
 import { fmtDateTime, fmtInr, fmtPct, titleCase } from "@/lib/utils";
 
 export default async function Marketplace() {
@@ -26,13 +27,13 @@ export default async function Marketplace() {
       <Panel title="Latest consents" pad={false}>
         <Table>
           <thead><tr><Th>Receipt</Th><Th>Student</Th><Th>College</Th><Th>Via</Th><Th>Fields</Th><Th>Opened</Th><Th>Rating</Th></tr></thead>
-          <tbody>{consents.map((c) => <tr key={c.id}><Td className="font-mono text-xs">{c.receiptNo}</Td><Td className="text-xs">{c.student.user.email}</Td><Td>{titleCase(c.institution.name)}</Td><Td className="text-xs">{c.via.replace("_", " ").toLowerCase()}</Td><Td className="text-xs">{c.fieldsShared.join(", ")}</Td><Td className="text-xs">{c.unlock ? fmtDateTime(c.unlock.createdAt) : c.withdrawnAt ? <Tag>withdrawn</Tag> : "—"}</Td><Td>{c.rating ? <Tag tone={c.rating.rating === "HELPFUL" ? "safe" : "danger"}>{c.rating.rating.toLowerCase()}</Tag> : "—"}</Td></tr>)}</tbody>
+          <tbody>{consents.map((c) => <tr key={c.id}><Td className="font-mono text-xs">{c.receiptNo}</Td><Td className="text-xs">{maskEmail(c.student.user.email)}</Td><Td>{titleCase(c.institution.name)}</Td><Td className="text-xs">{c.via.replace("_", " ").toLowerCase()}</Td><Td className="text-xs">{c.fieldsShared.join(", ")}</Td><Td className="text-xs">{c.unlock ? fmtDateTime(c.unlock.createdAt) : c.withdrawnAt ? <Tag>withdrawn</Tag> : "—"}</Td><Td>{c.rating ? <Tag tone={c.rating.rating === "HELPFUL" ? "safe" : "danger"}>{c.rating.rating.toLowerCase()}</Tag> : "—"}</Td></tr>)}</tbody>
         </Table>
       </Panel>
       <Panel title="Latest offers" pad={false}>
         <Table>
           <thead><tr><Th>When</Th><Th>College</Th><Th>Student</Th><Th>Programme</Th><Th className="text-right">Scholarship</Th><Th>Status</Th></tr></thead>
-          <tbody>{offers.map((o) => <tr key={o.id}><Td className="text-xs text-muted">{fmtDateTime(o.createdAt)}</Td><Td>{titleCase(o.institution.name)}</Td><Td className="text-xs">{o.student.user.email}</Td><Td>{o.programme?.branch ?? "—"}</Td><Td className="num text-right">{fmtInr(o.scholarshipInr)}</Td><Td><Tag>{o.status.toLowerCase()}</Tag></Td></tr>)}</tbody>
+          <tbody>{offers.map((o) => <tr key={o.id}><Td className="text-xs text-muted">{fmtDateTime(o.createdAt)}</Td><Td>{titleCase(o.institution.name)}</Td><Td className="text-xs">{maskEmail(o.student.user.email)}</Td><Td>{o.programme?.branch ?? "—"}</Td><Td className="num text-right">{fmtInr(o.scholarshipInr)}</Td><Td><Tag>{o.status.toLowerCase()}</Tag></Td></tr>)}</tbody>
         </Table>
       </Panel>
     </div>

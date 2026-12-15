@@ -16,7 +16,8 @@
     "db:studio": "prisma studio",
     "demo:on": "tsx prisma/demo.ts on",
     "demo:off": "tsx prisma/demo.ts off",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "privacy:encrypt": "tsx prisma/encrypt-phones.ts"
   },
   "dependencies": {
     "@auth/prisma-adapter": "2.11.3",
@@ -27,6 +28,7 @@
     "lucide-react": "1.82.0",
     "next": "16.4.6",
     "next-auth": "5.0.0-beta.32",
+    "nodemailer": "^7.0.13",
     "pg": "8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -39,6 +41,7 @@
     "@playwright/test": "1.56",
     "@tailwindcss/postcss": "4.3.5",
     "@types/node": "24.19.4",
+    "@types/nodemailer": "^8.0.2",
     "@types/pg": "8.23.1",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",

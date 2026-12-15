@@ -53,8 +53,22 @@ if exist ".seeded-v3" (
   echo done> ".seeded-v3"
 )
 
+call npm run -s privacy:encrypt
+
+rem Fast mode: build once, then serve the built app (every page opens in well under a second).
+rem Development mode ("npm run dev") compiles each page the first time it is opened, which on
+rem Windows can take 10 to 30 seconds per page. Run  start-seatwise.bat dev  if you are editing code.
 echo.
-echo  Starting Seatwise at http://localhost:3000  (close this window to stop it)
-start "" cmd /c "timeout /t 12 >nul & start http://localhost:3000"
-call npm run dev
+if /i "%~1"=="dev" (
+  echo  Starting in development mode at http://localhost:3000  (close this window to stop it)
+  start "" cmd /c "timeout /t 12 >nul & start http://localhost:3000"
+  call npm run dev
+) else (
+  echo  Building the fast version. This takes 1 to 2 minutes the first time...
+  call npm run build || (echo  [x] Build failed. See the messages above. & pause & exit /b 1)
+  echo.
+  echo  Starting Seatwise at http://localhost:3000  (close this window to stop it)
+  start "" cmd /c "timeout /t 6 >nul & start http://localhost:3000"
+  call npm start
+)
 pause

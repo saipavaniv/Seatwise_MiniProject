@@ -26,6 +26,12 @@ export default async function setup() {
 
   await user(ids.fresh, "Test Student", null);
   await user(ids.admin, "Test Admin", "admin");
+  await user(ids.minor, "Meera Test", "student");
+  await q(
+    `insert into "StudentProfile"("userId", "homeState", category, "class12Percent", "class12Status", stream, courses, "birthYear", "isMinor", discoverable, "guardianEmail", "guardianToken", "onboardedAt", "updatedAt")
+     values ($1, 'Kerala', 'OPEN', 81, 'appearing', 'PCB', '{mbbs}', 2010, true, true, 'parent.of.meera@example.org', 'e2e-guardian-token', now(), now())`,
+    [ids.minor],
+  );
   if (demo) {
     await user(ids.guest, "Kiran Test", "student", "guest");
     await q(

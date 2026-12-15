@@ -22,6 +22,10 @@ export default function Privacy() {
         <p>Essential cookies keep you signed in. With your permission, one first-party cookie (<code>sw_aid</code>, a random identifier) links the pages you view so we can score your interest in courses and colleges. We do not use advertising cookies or share browsing data with anyone. Change your choice any time with “Cookie settings” in the footer; turning personalisation off deletes the anonymous history from this browser.</p>
         <h2>Who sees what</h2>
         <p>Colleges never see your name, phone or email unless you accept their offer and choose those fields, or you turned on “open profile”. Each time a college opens your details you are notified, and the opening is recorded. Before that they see only bands (rank, marks, budget), your courses, home state and score band. Your category is not shown to colleges unless you share your marks and ranks.</p>
+        <h2>Your phone number is encrypted</h2>
+        <p>Your phone number is stored encrypted (AES-256). Seatwise admins cannot see it: admin screens show only your name and a masked email. It is decrypted at one moment only, for one college: after you said yes to that college, chose to share your phone, and the college opened your details. You can see every college that holds your details, and withdraw at any time.</p>
+        <h2>Report a college</h2>
+        <p>If a college harasses you, calls too often, asks for money to hold a seat, misleads you or misuses your details, use “Report this college” on its offer or on your Privacy and sharing page. Only Seatwise reads your report. The college receives an anonymous warning and never learns who reported; repeated reports pause its offers.</p>
         <h2>Children</h2>
         <p>If you are under 18, we do not track your browsing and colleges cannot find you until a parent or guardian approves through a link we email them.</p>
         <h2>Your rights</h2>

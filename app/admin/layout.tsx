@@ -4,7 +4,7 @@ import { db } from "@/lib/db";
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const user = await requireRole("admin", "/admin");
-  const pending = await db.institutionMember.count({ where: { status: "PENDING" } });
+  const [pending, reports] = await Promise.all([db.institutionMember.count({ where: { status: "PENDING" } }), db.report.count({ where: { status: "OPEN" } })]);
   return (
     <AppShell
       user={user}
@@ -12,6 +12,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       nav={[
         { href: "/admin", label: "Overview" },
         { href: "/admin/approvals", label: "College approvals", count: pending },
+        { href: "/admin/reports", label: "Student reports", count: reports },
         { href: "/admin/students", label: "Students and records" },
         { href: "/admin/marketplace", label: "Offers and consents" },
         { href: "/admin/payments", label: "Payments and credits" },

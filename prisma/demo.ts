@@ -1,7 +1,7 @@
 /**
  * Demo mode: a complete sample marketplace for showing Seatwise to people, kept apart from real data.
  *
- *   npm run demo:on                               500 sample students, 10 sample colleges with credits, offers, consents and unlocks
+ *   npm run demo:on                               500 sample students, 20 sample colleges with credits, offers, consents and unlocks
  *   npm run demo:on -- --college you@x.com        also makes that (signed-in once) account an admissions officer of
  *                                                 "Seatwise Demo University (sample)", with 100 extra credits
  *   npm run demo:on -- --student you@gmail.com    lets the demo colleges see that (onboarded) student account and
@@ -102,6 +102,26 @@ const COLLEGES: { code: string; slug: string; name: string; state: string; city:
     progs: [["bsc-agri", "B.Sc (Honours) Agriculture", "B.Sc", 4, 45000, 120], ["bvsc", "B.V.Sc & Animal Husbandry", "B.V.Sc", 5, 60000, 60], ["btech-biotech", "B.Tech Biotechnology", "B.Tech", 4, 70000, 40]] },
   { code: "DEMO-0010", slug: "hooghly-hotel-management-institute-sample", name: "Hooghly Hotel Management Institute (sample)", state: "West Bengal", city: "Kolkata", ownership: "private", category: "Standalone institution", est: 2002, packs: ["starter", "starter"],
     progs: [["bsc-hha", "B.Sc Hospitality and Hotel Administration", "B.Sc", 3, 140000, 90], ["bba", "BBA Tourism and Travel", "BBA", 3, 100000, 40], ["diploma", "Diploma in Food Production", "Diploma", 2, 60000, 40]] },
+  { code: "DEMO-0011", slug: "sabarmati-institute-of-engineering-sample", name: "Sabarmati Institute of Engineering (sample)", state: "Gujarat", city: "Ahmedabad", ownership: "private", category: "College", est: 1999, packs: ["growth", "starter"],
+    progs: [["btech-cse", "Computer Science and Engineering", "B.Tech", 4, 190000, 180], ["btech-aerospace", "Aerospace Engineering", "B.Tech", 4, 240000, 40], ["btech-chemical", "Chemical Engineering", "B.Tech", 4, 160000, 60], ["btech-electrical", "Electrical Engineering", "B.Tech", 4, 160000, 60]] },
+  { code: "DEMO-0012", slug: "capital-city-university-sample", name: "Capital City University (sample)", state: "Delhi", city: "New Delhi", ownership: "government", category: "University", est: 1958, packs: ["starter"],
+    progs: [["bcom", "Bachelor of Commerce (Honours)", "B.Com", 3, 20000, 240], ["ba", "BA Political Science", "BA", 3, 15000, 120], ["ballb", "BA LLB (Honours)", "BA LLB", 5, 40000, 80], ["bjmc", "BA Journalism", "BA", 3, 30000, 60], ["bsc-psych", "BA Psychology", "BA", 3, 18000, 60]] },
+  { code: "DEMO-0013", slug: "ganga-sone-engineering-college-sample", name: "Ganga-Sone Engineering College (sample)", state: "Bihar", city: "Patna", ownership: "government", category: "College", est: 1972, packs: ["starter"],
+    progs: [["btech-civil", "Civil Engineering", "B.Tech", 4, 30000, 120], ["btech-mechanical", "Mechanical Engineering", "B.Tech", 4, 30000, 120], ["btech-cse", "Computer Science and Engineering", "B.Tech", 4, 35000, 90], ["diploma", "Diploma in Electrical Engineering", "Diploma", 3, 12000, 60]] },
+  { code: "DEMO-0014", slug: "northstar-university-gurugram-sample", name: "Northstar University Gurugram (sample)", state: "Haryana", city: "Gurugram", ownership: "private", category: "University", est: 2012, packs: ["season"],
+    progs: [["btech-cse", "Computer Science and Engineering (AI)", "B.Tech", 4, 420000, 240], ["bba", "BBA (Business Analytics)", "BBA", 3, 320000, 120], ["ballb", "BBA LLB (Honours)", "BBA LLB", 5, 380000, 60], ["bdes", "Bachelor of Design (UX)", "B.Des", 4, 360000, 60], ["bsc-ds", "B.Sc Data Science", "B.Sc", 3, 260000, 60]] },
+  { code: "DEMO-0015", slug: "seabreeze-college-of-pharmacy-sample", name: "Seabreeze College of Pharmacy and Nursing (sample)", state: "Andhra Pradesh", city: "Visakhapatnam", ownership: "private", category: "College", est: 2003, packs: ["growth"],
+    progs: [["bpharm", "Bachelor of Pharmacy", "B.Pharm", 4, 95000, 100], ["bsc-nursing", "B.Sc Nursing", "B.Sc", 4, 85000, 60], ["bpt", "Bachelor of Physiotherapy", "BPT", 4, 90000, 40]] },
+  { code: "DEMO-0016", slug: "nilgiri-college-of-technology-sample", name: "Nilgiri College of Technology (sample)", state: "Tamil Nadu", city: "Coimbatore", ownership: "aided", category: "College", est: 1968, packs: ["growth", "growth"],
+    progs: [["btech-ece", "Electronics and Communication Engineering", "B.E.", 4, 75000, 120], ["btech-mechanical", "Mechanical Engineering", "B.E.", 4, 70000, 120], ["btech-cse", "Computer Science and Engineering", "B.E.", 4, 85000, 180], ["bsc", "B.Sc Mathematics", "B.Sc", 3, 30000, 60]] },
+  { code: "DEMO-0017", slug: "harbourline-college-of-arts-and-commerce-sample", name: "Harbourline College of Arts and Commerce (sample)", state: "Maharashtra", city: "Mumbai", ownership: "aided", category: "College", est: 1961, packs: ["starter", "growth"],
+    progs: [["bcom", "Bachelor of Commerce", "B.Com", 3, 25000, 360], ["bba", "Bachelor of Management Studies", "BMS", 3, 60000, 120], ["bjmc", "Bachelor of Mass Media", "BMM", 3, 55000, 60], ["bsc-psych", "BA Psychology", "BA", 3, 22000, 60]] },
+  { code: "DEMO-0018", slug: "kashi-university-sample", name: "Kashi University of Sciences (sample)", state: "Uttar Pradesh", city: "Varanasi", ownership: "government", category: "University", est: 1950, packs: ["starter", "starter"],
+    progs: [["bsc", "B.Sc Physics", "B.Sc", 3, 9000, 120], ["bsc-agri", "B.Sc (Honours) Agriculture", "B.Sc", 4, 15000, 80], ["ayush", "Bachelor of Ayurvedic Medicine and Surgery", "BAMS", 5, 45000, 60], ["ba", "BA Economics", "BA", 3, 8000, 160]] },
+  { code: "DEMO-0019", slug: "aravali-medical-college-sample", name: "Aravali Hills Medical College (sample)", state: "Rajasthan", city: "Udaipur", ownership: "private", category: "College", est: 2008, packs: ["season"],
+    progs: [["mbbs", "Bachelor of Medicine and Bachelor of Surgery", "MBBS", 5, 1500000, 150], ["bds", "Bachelor of Dental Surgery", "BDS", 5, 550000, 50], ["bsc-nursing", "B.Sc Nursing", "B.Sc", 4, 110000, 60]] },
+  { code: "DEMO-0020", slug: "anantha-institute-of-computing-sample", name: "Anantha Institute of Computing (sample)", state: "Kerala", city: "Thiruvananthapuram", ownership: "government", category: "Standalone institution", est: 1991, packs: ["growth"],
+    progs: [["btech-cse", "Computer Science and Engineering", "B.Tech", 4, 45000, 120], ["bsc-ds", "B.Sc Data Science", "B.Sc", 3, 25000, 60], ["bca", "Bachelor of Computer Applications", "BCA", 3, 20000, 60], ["btech-ece", "Electronics and Communication Engineering", "B.Tech", 4, 45000, 60]] },
 ];
 // Same packs and prices as lib/credits.ts (kept inline so this script does not import server-only code).
 const PACK = { starter: { credits: 5, paise: 100_000 }, growth: { credits: 25, paise: 450_000 }, season: { credits: 100, paise: 1_500_000 } } as const;

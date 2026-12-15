@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { ids } from "./db";
+import { ids, q } from "./db";
 
 test.use({ storageState: `e2e/.auth/${ids.fresh}.json` });
 
@@ -26,6 +26,7 @@ test("a Commerce student with 54% onboards, mixes courses, and gets a Plan B", a
   await page.getByRole("button", { name: "Continue" }).click();
   // Step 4: visibility and About me. Contact details are refused.
   await page.locator("select").first().selectOption("2007");
+  await page.getByPlaceholder("10 digits").fill("9876543210");
   await page.getByLabel(/About me/).fill("I love writing. Call me on 98765 43210.");
   await page.getByRole("button", { name: "Yes, let colleges find me" }).click();
   await expect(page.getByText(/remove contact details/i)).toBeVisible();
@@ -40,4 +41,12 @@ test("a Commerce student with 54% onboards, mixes courses, and gets a Plan B", a
   await expect(tabs).toHaveCount(2);
   await tabs.nth(1).click();
   await expect(page).toHaveURL(/course=bjmc/);
+
+  // The phone number is stored encrypted: the database never holds the digits.
+  const [row] = await q<{ phone: string }>(`select phone from "StudentProfile" where "userId" = $1`, [ids.fresh]);
+  expect(row!.phone).toMatch(/^enc:v1:/);
+  expect(row!.phone).not.toContain("43210");
+  // ...and the student still sees their own number.
+  await page.goto("/me/profile");
+  await expect(page.locator('input[value="9876543210"]')).toBeVisible();
 });

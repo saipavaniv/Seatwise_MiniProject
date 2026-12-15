@@ -7,6 +7,7 @@ import { z } from "zod";
 import { audit, notify } from "@/lib/audit";
 import { requireRole } from "@/lib/auth/guards";
 import { db } from "@/lib/db";
+import { reportReasonLabel, WARNING_PAUSE_DAYS } from "@/lib/privacy";
 import { recomputeScore } from "@/lib/student";
 
 export async function decideMember(memberId: string, decision: "APPROVED" | "REJECTED", note?: string) {
@@ -70,4 +71,40 @@ export async function updateExam(form: FormData) {
   revalidateTag("exams", "max");
   revalidatePath("/exams");
   redirect(`/admin/exams?saved=${id}#${id}`);
+}
+
+/**
+ * Act on student reports about one college. The college gets an anonymous warning: the reason
+ * category and the admin's message, never who reported or what exactly they wrote.
+ * "pause" also stops new offers for WARNING_PAUSE_DAYS.
+ */
+export async function decideReports(institutionId: string, action: "warn" | "pause" | "dismiss", message: string) {
+  const admin = await requireRole("admin", "/admin/reports");
+  const open = await db.report.findMany({ where: { institutionId, status: "OPEN" } });
+  if (!open.length) return { ok: false as const, error: "No open reports for this college." };
+  const now = new Date();
+  if (action === "dismiss") {
+    await db.report.updateMany({ where: { id: { in: open.map((r) => r.id) } }, data: { status: "DISMISSED", decidedById: admin.id, decidedAt: now } });
+    await audit(admin.id, "report.dismissed", "Report", open[0]!.id, { institutionId, reports: open.length });
+    revalidatePath("/admin/reports");
+    return { ok: true as const };
+  }
+  const text = message.trim().slice(0, 800);
+  if (text.length < 20) return { ok: false as const, error: "Write a short message to the college (at least 20 characters)." };
+  const counts = new Map<string, number>();
+  for (const r of open) counts.set(r.reason, (counts.get(r.reason) ?? 0) + 1);
+  const reason = [...counts.entries()].sort((a, b) => b[1] - a[1])[0]![0];
+  const pausedUntil = action === "pause" ? new Date(now.getTime() + WARNING_PAUSE_DAYS * 86_400_000) : null;
+  const warning = await db.$transaction(async (tx) => {
+    const w = await tx.collegeWarning.create({ data: { institutionId, reason, message: text, reportCount: open.length, pausedUntil, issuedById: admin.id } });
+    await tx.report.updateMany({ where: { id: { in: open.map((r) => r.id) } }, data: { status: action === "pause" ? "PAUSED" : "WARNED", warningId: w.id, decidedById: admin.id, decidedAt: now } });
+    if (pausedUntil) await tx.institution.update({ where: { id: institutionId }, data: { offersPausedUntil: pausedUntil } });
+    return w;
+  });
+  await audit(admin.id, action === "pause" ? "college.paused" : "college.warned", "CollegeWarning", warning.id, { institutionId, reports: open.length, reason });
+  const members = await db.institutionMember.findMany({ where: { institutionId, status: "APPROVED" }, select: { userId: true } });
+  for (const m of members)
+    await notify(m.userId, "warning", pausedUntil ? "Offers paused after student complaints" : "Seatwise warning: a student complaint", `${reportReasonLabel(reason)}. ${text}`, "/desk");
+  revalidatePath("/admin/reports");
+  return { ok: true as const };
 }

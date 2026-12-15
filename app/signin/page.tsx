@@ -49,13 +49,13 @@ export default async function SignIn({ searchParams }: { searchParams: Promise<{
             {(college
               ? [
                   ["Verified page", "Your AISHE-listed page, with NIRF and JoSAA facts and the fees and scholarships you add."],
-                  ["Anonymous matches", "Students whose rank, marks and course fit your seats, filterable by scholarship need."],
-                  ["Pay per yes", "One Connect Credit opens a student's details only after they accept. Withdrawn within 48 hours? Credit back."],
+                  ["Anonymous matches", "Students of every stream whose marks, exams and courses fit yours, with an optional About me."],
+                  ["Pay per yes", "Shortlisting is free. One Connect Credit opens a student's details only after they say yes. Withdrawn within 48 hours? Credit back."],
                 ]
               : [
-                  ["Six short questions", "Ranks, marks, courses and budget. About three minutes."],
-                  ["Your top five", "Safe, Target and Reach options, each with the closing rank behind it."],
-                  ["Offers, on your terms", "Colleges can send offers to your wallet. You choose who gets your details, and for how long."],
+                  ["Four short steps", "Marks and stream, exams, courses, and who can see you. About three minutes."],
+                  ["Your next step", "Exams you can still take, colleges for each course, and a Plan B. JEE students also see their JoSAA chances."],
+                  ["You decide", "Colleges can shortlist you. You choose who gets your details, and for how long."],
                 ]
             ).map(([t, b], i) => (
               <li key={t} className="grid grid-cols-[28px_1fr] gap-3">

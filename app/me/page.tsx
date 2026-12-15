@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/field";
 import { requireRole } from "@/lib/auth/guards";
 import { courseBySlug } from "@/lib/courses";
 import { db } from "@/lib/db";
+import { emailConfigured } from "@/lib/email";
 import { eligibility, eventsFor, fmtWindow, statusLine, timeline } from "@/lib/exams";
 import { examCatalog } from "@/lib/exams-server";
 import { guide } from "@/lib/guide";
@@ -19,7 +20,7 @@ import { matchesFor, topFive, type Match } from "@/lib/recommend/match";
 import type { ScoreBreakdown } from "@/lib/score";
 import { cn, daysAgo, fmtInt, titleCase } from "@/lib/utils";
 
-type SP = { welcome?: string; q?: string; own?: string; course?: string };
+type SP = { welcome?: string; q?: string; own?: string; course?: string; guardian?: string };
 
 export default async function StudentHome({ searchParams }: { searchParams: Promise<SP> }) {
   const user = await requireRole("student", "/me");
@@ -40,7 +41,7 @@ export default async function StudentHome({ searchParams }: { searchParams: Prom
       where: { studentId: user.id, OR: [{ status: { in: ["SENT", "SEEN"] } }, { respondedAt: { gte: daysAgo(30) } }] },
       orderBy: [{ expiresAt: "asc" }],
       include: {
-        institution: { select: { name: true, slug: true, state: true, nirfRank: true, josaaType: true } },
+        institution: { select: { id: true, name: true, slug: true, state: true, nirfRank: true, josaaType: true } },
         programme: { select: { branch: true, degreeShort: true, forecasts: { where: { seatType: "OPEN", gender: "Neutral" }, select: { lastClosing: true }, take: 1 } } },
       },
     }),
@@ -50,7 +51,7 @@ export default async function StudentHome({ searchParams }: { searchParams: Prom
 
   const openOffers = offerRows.filter((o) => o.status === "SENT" || o.status === "SEEN").length;
   const g = guide({
-    isMinor: sp.isMinor, guardianApproved: !!sp.guardianApprovedAt, guardianEmail: sp.guardianEmail, discoverable: sp.discoverable,
+    isMinor: sp.isMinor, guardianApproved: !!sp.guardianApprovedAt, guardianEmail: sp.guardianEmail, guardianSentAt: sp.guardianLinkSentAt, emailReady: emailConfigured(), discoverable: sp.discoverable,
     visibleSince: sp.onboardedAt, class12Percent: sp.class12Percent, stream: sp.stream, category: sp.category, homeState: sp.homeState,
     courses: sp.courses, chosen: sp.exams.map((e) => ({ examId: e.examId, status: e.status, score: e.score })), catalog, openOffers, offersEver,
   });
@@ -96,9 +97,10 @@ export default async function StudentHome({ searchParams }: { searchParams: Prom
       <NextStep
         action={g.next}
         extra={g.next.cta?.href === "#guardian" ? (
-          <form action={resendGuardianLink} id="guardian" className="mt-2">
-            <button className="text-sm underline underline-offset-2">Send the approval link again</button>
-            {!process.env.RESEND_API_KEY && sp.guardianToken ? <span className="ml-3 font-mono text-xs">Email is not set up on this server. Share this link: <Link href={`/guardian/${sp.guardianToken}`} className="underline">approval link</Link></span> : null}
+          <form action={resendGuardianLink} id="guardian" className="mt-2 flex flex-wrap items-center gap-3">
+            <button className="text-sm underline underline-offset-2">Send the approval email again</button>
+            <Link href="/me/privacy#guardian" className="text-sm text-muted underline underline-offset-2">Change their email</Link>
+            {q.guardian === "sent" ? <span className="text-xs text-safe" role="status">Sent. The link goes only to your parent.</span> : q.guardian === "unsent" ? <span className="text-xs text-danger" role="status">Could not send the email. Check the address, or contact support.</span> : q.guardian === "wait" ? <span className="text-xs text-muted" role="status">Already sent a few minutes ago. Ask them to check spam.</span> : null}
           </form>
         ) : null}
       />

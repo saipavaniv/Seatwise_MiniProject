@@ -3,7 +3,7 @@ export const BRAND = {
   name: "Seatwise",
   tagline: "Admissions, decided on facts.",
   description:
-    "Seatwise shows Indian students where their rank can get them, using official JoSAA cut-offs and NIRF rankings, and lets verified colleges make offers that students choose to answer.",
+    "Seatwise shows every Class 12 student in India which exams, courses and colleges their marks open up, using official AISHE, NIRF and JoSAA data, and lets verified colleges reach them only after the student says yes.",
   supportEmail: "support@seatwise.in",
   domain: "seatwise.in",
 } as const;

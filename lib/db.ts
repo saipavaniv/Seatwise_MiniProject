@@ -8,7 +8,9 @@ function createClient() {
   const connectionString = process.env.DATABASE_URL;
   if (!connectionString) throw new Error("DATABASE_URL is not set. Copy .env.example to .env and fill it in.");
   return new PrismaClient({
-    adapter: new PrismaPg({ connectionString }),
+    // Small, long-lived pool: on Vercel each warm function instance reuses its connections instead of
+    // paying a new TLS handshake to the database on every request.
+    adapter: new PrismaPg({ connectionString, max: 5, idleTimeoutMillis: 60_000, connectionTimeoutMillis: 15_000, keepAlive: true }),
     log: process.env.NODE_ENV === "development" ? ["warn", "error"] : ["error"],
   });
 }

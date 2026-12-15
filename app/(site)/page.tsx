@@ -112,7 +112,13 @@ export default async function Home() {
               <ButtonLink href="/signin?intent=student" size="lg">Create my profile</ButtonLink>
               <ButtonLink href="/colleges" size="lg" variant="secondary">Explore colleges</ButtonLink>
             </div>
-            <div className="rise mt-6 text-xs text-muted" style={{ animationDelay: "320ms" }}>Free for students. Two minutes. No phone number needed.</div>
+            <div className="rise mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted" style={{ animationDelay: "320ms" }}>
+              <span>Free for students. Two minutes.</span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-teal/30 bg-teal-wash px-2.5 py-1 font-medium text-ink-2">
+                <svg viewBox="0 0 16 16" className="size-3.5" aria-hidden><path d="M4 7V5a4 4 0 1 1 8 0v2h.5A1.5 1.5 0 0 1 14 8.5v5A1.5 1.5 0 0 1 12.5 15h-9A1.5 1.5 0 0 1 2 13.5v-5A1.5 1.5 0 0 1 3.5 7H4Zm2 0h4V5a2 2 0 1 0-4 0v2Z" fill="currentColor" /></svg>
+                Your phone number is encrypted. Not even our team can see it.
+              </span>
+            </div>
           </div>
           <div className="rise rounded-xl border border-rule bg-paper p-5 shadow-[0_24px_60px_-28px_rgba(92,20,33,0.35)]" style={{ animationDelay: "200ms" }}>
             <PathCard scenarios={sc} />
@@ -355,7 +361,8 @@ const STEPS: { lane: 0 | 1 | 2; title: string; body: string }[] = [
   { lane: 2, title: "Find and shortlist", body: "Anonymous list: marks band, exams, courses, state, about-me note. No names, no numbers." },
   { lane: 2, title: "Shortlist or offer", body: "‘We would like to know more’, or a seat with fee and scholarship. Free to send, capped per week." },
   { lane: 0, title: "Accept and choose what to share", body: "Pick the fields and how long the college may use them. A consent receipt is issued." },
-  { lane: 1, title: "Unlock for one credit", body: "The college pays to open the details. You are told who opened them and when." },
+  { lane: 1, title: "Unlock for one credit", body: "Only now is your phone decrypted, for that one college. Not even Seatwise admins can see it. You are told who opened it and when." },
+  { lane: 0, title: "Report if anything feels wrong", body: "One tap reports a pushy college. Seatwise warns it anonymously; repeated reports pause its offers." },
 ];
 const LANE = [
   { name: "Student", head: "text-teal", box: "border-teal/30 bg-teal-wash", dot: "bg-teal" },

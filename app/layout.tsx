@@ -3,7 +3,10 @@ import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 import localFont from "next/font/local";
 
+import { Suspense } from "react";
+
 import { CookieBanner } from "@/components/layout/cookie-banner";
+import { NavProgress } from "@/components/motion/nav-progress";
 import { BRAND, siteUrl } from "@/lib/brand";
 
 import "./globals.css";
@@ -20,7 +23,7 @@ const fraunces = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
-  title: { default: `${BRAND.name}: JoSAA cut-offs, NIRF rankings and college offers`, template: `%s · ${BRAND.name}` },
+  title: { default: `${BRAND.name}: exams, colleges and offers for every Class 12 student`, template: `%s · ${BRAND.name}` },
   description: BRAND.description,
   openGraph: { siteName: BRAND.name, type: "website", locale: "en_IN" },
   robots: { index: true, follow: true },
@@ -32,6 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-IN" className={`${GeistSans.variable} ${GeistMono.variable} ${fraunces.variable}`}>
       <body className="min-h-dvh">
+        <Suspense fallback={null}><NavProgress /></Suspense>
         {children}
         <CookieBanner />
       </body>

@@ -12,6 +12,8 @@ import { CREDIT_BACK_HOURS } from "@/lib/credits";
 import { db } from "@/lib/db";
 import { sendEmail } from "@/lib/email";
 import { checkAboutMe } from "@/lib/about";
+import { encryptField } from "@/lib/field-crypto";
+import { REPORT_REASONS } from "@/lib/privacy";
 import { familiesFor } from "@/lib/courses";
 import { CATEGORIES } from "@/lib/recommend/branches";
 import { receiptNo, recomputeScore, SHARE_FIELDS } from "@/lib/student";
@@ -102,6 +104,7 @@ export async function completeOnboarding(input: OnboardingInput) {
   const d = parsed.data;
   const isMinor = new Date().getFullYear() - d.birthYear < 18;
   if (isMinor && d.discoverable && !d.guardianEmail) return { ok: false as const, error: "Add a parent or guardian's email so they can approve before colleges see you." };
+  if (d.guardianEmail && sameEmail(d.guardianEmail, user.email)) return { ok: false as const, error: "Use your parent or guardian's own email, not yours. The approval link goes only to them." };
   const about = checkAboutMe(d.aboutMe);
   if (!about.ok) return { ok: false as const, error: about.error };
   const guardianToken = isMinor && d.guardianEmail ? randomBytes(18).toString("base64url") : null;
@@ -122,7 +125,7 @@ export async function completeOnboarding(input: OnboardingInput) {
     birthYear: d.birthYear,
     isMinor,
     homeState: d.homeState,
-    phone: d.phone || null,
+    phone: encryptField(d.phone, user.id),
     guardianName: d.guardianName ?? null,
     guardianEmail: d.guardianEmail || null,
     guardianToken,
@@ -137,7 +140,7 @@ export async function completeOnboarding(input: OnboardingInput) {
   await writeSelfReportedRecords(user.id);
   await recomputeScore(user.id);
   await audit(user.id, "student.onboarded", "StudentProfile", user.id, { discoverable: data.discoverable, isMinor, exams: d.exams.map((e) => e.examId) });
-  if (guardianToken && data.guardianEmail) await sendGuardianEmail(data.guardianEmail, user.name ?? "Your child", guardianToken);
+  if (guardianToken && data.guardianEmail) await sendGuardianLink(user.id, data.guardianEmail, user.name ?? "Your child", guardianToken);
   return { ok: true as const };
 }
 
@@ -178,7 +181,7 @@ export async function saveProfile(input: ProfileEditInput) {
       category: d.category, gender: d.gender, homeState: d.homeState,
       class12Status: d.class12Status, class12Percent: d.class12Percent ?? null, stream: d.stream,
       courses: d.courses, branches: familiesFor(d.courses), states: d.states, ownershipPref: d.ownershipPref,
-      budgetInr: d.budgetInr ?? null, wantsScholarship: d.wantsScholarship, phone: d.phone || null, city: d.city || null, aboutMe: about.text,
+      budgetInr: d.budgetInr ?? null, wantsScholarship: d.wantsScholarship, phone: encryptField(d.phone, user.id), city: d.city || null, aboutMe: about.text,
     },
   });
   await saveExams(user.id, d.exams);
@@ -306,15 +309,37 @@ export async function rateContact(consentId: string, rating: "HELPFUL" | "PUSHY"
   return { ok: true };
 }
 
+/** Sends (or re-sends) the approval email. The link itself is never shown to the student. */
 export async function resendGuardianLink() {
   const user = await requireRole("student", "/me");
   const sp = await db.studentProfile.findUnique({ where: { userId: user.id } });
-  if (!sp?.isMinor || !sp.guardianEmail) return;
-  const token = sp.guardianToken ?? randomBytes(18).toString("base64url");
+  if (!sp?.isMinor || !sp.guardianEmail || sp.guardianApprovedAt) redirect("/me");
+  if (sp.guardianLinkSentAt && Date.now() - sp.guardianLinkSentAt.getTime() < 10 * 60_000) redirect("/me?guardian=wait");
+  const token = randomBytes(18).toString("base64url"); // a fresh link each time; older ones stop working
   await db.studentProfile.update({ where: { userId: user.id }, data: { guardianToken: token } });
-  await sendGuardianEmail(sp.guardianEmail, user.name ?? "Your child", token);
-  revalidatePath("/me");
+  const sent = await sendGuardianLink(user.id, sp.guardianEmail, user.name ?? "Your child", token);
+  redirect(`/me?guardian=${sent ? "sent" : "unsent"}`);
 }
+
+const GuardianEmail = z.object({ guardianName: z.string().trim().max(80).optional(), guardianEmail: z.string().trim().email("Enter a valid email for your parent or guardian") });
+
+/** A student under 18 adds or corrects their parent's email; a new approval email goes out. */
+export async function setGuardianEmail(form: FormData) {
+  const user = await requireRole("student", "/me/privacy");
+  const parsed = GuardianEmail.safeParse({ guardianName: form.get("guardianName") || undefined, guardianEmail: form.get("guardianEmail") });
+  if (!parsed.success) redirect(`/me/privacy?guardianError=${encodeURIComponent(parsed.error.issues[0]?.message ?? "Check the email")}#guardian`);
+  const d = parsed.data;
+  if (sameEmail(d.guardianEmail, user.email)) redirect(`/me/privacy?guardianError=${encodeURIComponent("Use your parent or guardian's own email, not yours.")}#guardian`);
+  const sp = await db.studentProfile.findUnique({ where: { userId: user.id } });
+  if (!sp?.isMinor || sp.guardianApprovedAt) redirect("/me/privacy");
+  const token = randomBytes(18).toString("base64url");
+  await db.studentProfile.update({ where: { userId: user.id }, data: { guardianEmail: d.guardianEmail, guardianName: d.guardianName ?? sp.guardianName, guardianToken: token, guardianLinkSentAt: null } });
+  await audit(user.id, "guardian.email_set", "StudentProfile", user.id);
+  const sent = await sendGuardianLink(user.id, d.guardianEmail, user.name ?? "Your child", token);
+  redirect(`/me/privacy?guardian=${sent ? "sent" : "unsent"}#guardian`);
+}
+
+const sameEmail = (a: string, b: string | null | undefined) => !!b && a.trim().toLowerCase() === b.trim().toLowerCase();
 
 export async function deleteMyAccount() {
   const user = await requireRole("student", "/me/privacy");
@@ -324,11 +349,46 @@ export async function deleteMyAccount() {
   redirect("/?deleted=1");
 }
 
-function sendGuardianEmail(to: string, studentName: string, token: string) {
-  return sendEmail(
+async function sendGuardianLink(userId: string, to: string, studentName: string, token: string) {
+  const { sent } = await sendEmail(
     to,
     `${studentName} asked for your approval on Seatwise`,
-    `${studentName} has created a Seatwise profile to explore colleges and track entrance exams, using official AISHE, NIRF and JoSAA data.\nBecause they are under 18, colleges can find their anonymous profile only if you approve. Contact details are shared only if ${studentName} accepts a college's offer and chooses what to share.`,
+    `${studentName} has created a Seatwise profile to explore courses, entrance exams and colleges, using official AISHE, NIRF and JoSAA data.\nBecause they are under 18, colleges can find their anonymous profile only if you approve. Contact details are shared only if ${studentName} accepts a college's offer and chooses what to share. The link works for 14 days.`,
     { label: "Review and approve", href: `/guardian/${token}` },
   );
+  if (sent) await db.studentProfile.update({ where: { userId }, data: { guardianLinkSentAt: new Date() } });
+  await audit(userId, sent ? "guardian.link_sent" : "guardian.link_not_sent", "StudentProfile", userId);
+  return sent;
+}
+
+const ReportInput = z.object({
+  institutionId: z.string().min(1),
+  consentId: z.string().optional(),
+  offerId: z.string().optional(),
+  reason: z.enum(REPORT_REASONS.map((r) => r.key) as [string, ...string[]]),
+  details: z.string().trim().max(1000, "Please keep it under 1,000 characters").optional(),
+});
+
+/**
+ * A student reports a college they have actually dealt with (an offer or a consent).
+ * Admins review it; the college only ever gets an anonymous warning.
+ */
+export async function reportCollege(input: z.input<typeof ReportInput>) {
+  const user = await requireRole("student", "/me");
+  const parsed = ReportInput.safeParse(input);
+  if (!parsed.success) return { ok: false as const, error: parsed.error.issues[0]?.message ?? "Check the form" };
+  const d = parsed.data;
+  const dealt = await db.offer.count({ where: { studentId: user.id, institutionId: d.institutionId } }) + await db.consent.count({ where: { studentId: user.id, institutionId: d.institutionId } });
+  if (!dealt) return { ok: false as const, error: "You can report a college only after it has contacted you through Seatwise." };
+  const open = await db.report.count({ where: { studentId: user.id, institutionId: d.institutionId, status: "OPEN" } });
+  if (open) return { ok: false as const, error: "You already have an open report about this college. Seatwise is reviewing it." };
+  const report = await db.report.create({
+    data: { studentId: user.id, institutionId: d.institutionId, consentId: d.consentId ?? null, offerId: d.offerId ?? null, reason: d.reason, details: d.details || null },
+  });
+  await audit(user.id, "report.created", "Report", report.id, { reason: d.reason }); // not under the college, so it never shows in the college's activity feed
+  const admins = await db.user.findMany({ where: { role: "admin" }, select: { id: true } });
+  for (const a of admins) await notify(a.id, "report", "New student report", "A student reported a college. Review it in Reports.", "/admin/reports");
+  revalidatePath("/me");
+  revalidatePath("/me/privacy");
+  return { ok: true as const };
 }

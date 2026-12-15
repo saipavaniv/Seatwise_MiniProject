@@ -18,7 +18,7 @@ type Size = keyof typeof sizes;
 
 export const buttonClass = (variant: Variant = "primary", size: Size = "md", className?: string) =>
   cn(
-    "inline-flex items-center justify-center gap-2 rounded-md font-medium whitespace-nowrap transition-[color,background-color,border-color,transform] active:translate-y-px disabled:opacity-50 disabled:pointer-events-none",
+    "inline-flex items-center justify-center gap-2 rounded-md font-medium whitespace-nowrap transition-[color,background-color,border-color,transform,box-shadow] duration-150 active:scale-[0.97] active:translate-y-px disabled:opacity-50 disabled:pointer-events-none",
     styles[variant],
     sizes[size],
     className,

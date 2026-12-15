@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { audit } from "@/lib/audit";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
+import { decryptField } from "@/lib/field-crypto";
 
 /** Right to access (DPDP Act s.11): everything we hold about the signed-in student, as JSON. */
 export async function GET() {
@@ -18,8 +19,10 @@ export async function GET() {
     db.notification.findMany({ where: { userId: id } }),
   ]);
   await audit(id, "data.exported", "User", id);
-  const { guardianToken: _t, ...safeProfile } = profile ?? ({} as Record<string, unknown>);
-  return new NextResponse(JSON.stringify({ exportedAt: new Date(), user, profile: safeProfile, offers, consents, events, notifications }, null, 2), {
+  const { guardianToken: _t, ...rest } = profile ?? ({} as Record<string, unknown>);
+  const safeProfile = profile ? { ...rest, phone: decryptField(profile.phone, id) } : rest;
+  const reports = await db.report.findMany({ where: { studentId: id }, include: { institution: { select: { name: true } } } });
+  return new NextResponse(JSON.stringify({ exportedAt: new Date(), user, profile: safeProfile, offers, consents, reports, events, notifications }, null, 2), {
     headers: { "content-type": "application/json", "content-disposition": 'attachment; filename="seatwise-my-data.json"' },
   });
 }

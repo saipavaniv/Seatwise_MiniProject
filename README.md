@@ -37,11 +37,12 @@ Seatwise puts India's official education data in one place: 70,018 institutions 
 | **Data pipeline** | Python + pandas joins AISHE, NIRF and JoSAA. Institution names are matched with RapidFuzz (`token_sort_ratio ≥ 93`) plus 30 reviewed manual matches. Ownership (government / aided / private) is derived for 52,061 institutions. |
 | **Admission-chance model** | Log-normal model centred on last year's closing rank, with a per-programme spread from LightGBM quantile regression (q10/q90). Back-tested on 2022–2024; for 2024, Brier 0.0863 and expected calibration error 1.78%. The learned spread cut log loss by 11–17% against a constant spread. |
 | **Marketplace integrity** | Append-only credit ledger with a unique `(reason, refId)` key, an advisory lock on spends, idempotent Razorpay webhooks verified by HMAC, a 48-hour credit-back, weekly offer caps, a 10-offer cap per student, and automatic pausing of colleges that students rate as pushy. |
-| **Privacy by design** | Consent receipts per college, field-level sharing, DPDP-style guardian approval for minors, data export and deletion. "About me" rejects phone numbers, emails, links and social handles. Marksheets are stored in the database with magic-byte checks. |
+| **Privacy by design** | Phone numbers are encrypted in the database (AES-256-GCM, bound to the student's id), and **not even Seatwise admins can see them**: admin screens show masked emails only. A number is decrypted at one moment, for one college: after the student said yes, chose to share it, and the college opened the contact. Consent receipts, DPDP-style guardian approval, data export and deletion. "About me" rejects contact details. |
+| **Student safety** | "Report this college" on every offer and contact. Only admins read reports; the college gets an anonymous warning (reason + message, never who reported) and can be paused from sending offers for 14 days. |
 | **Intent Engine** | First-party, opt-in cookies only. Page views, filters, saves and comparisons become interest scores with a 14-day half-life, merged into the account at sign-in. |
 | **Offer acceptance** | L2-regularised logistic regression on six features (prestige, course match, home state, scholarship, amount over budget, rank margin), with competing offers modelled as a multinomial choice. Shown only after 40 answered offers; demo offers never train the real model. |
 | **SEO** | Server-rendered pages, per-page metadata, JSON-LD on college pages, a generated sitemap, and robots rules that keep private areas out of search. |
-| **Testing** | 32 unit tests (Vitest) and 25 end-to-end tests (Playwright) that drive the whole money flow: college shortlists → student accepts → college spends exactly one credit → contact opens. CI runs everything on each push. |
+| **Testing** | 42 unit tests (Vitest) and 27 end-to-end tests (Playwright) that drive the whole money flow (college shortlists → student accepts → college spends exactly one credit → contact opens), the report-and-warning flow, and check that phone numbers are stored encrypted and never reach admin screens. CI runs everything on each push. |
 
 ## Architecture
 
@@ -103,20 +104,21 @@ npm run dev                          # http://localhost:3000
 | `ADMIN_EMAILS` | The Gmail address that should be the admin |
 | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` | Razorpay test keys (`rzp_test_…`). Colleges cannot buy credits without them. |
 | `RAZORPAY_WEBHOOK_SECRET` | Needed in production |
-| `RESEND_API_KEY`, `EMAIL_FROM` | Optional. Without them, emails are written to the server log. |
+| `FIELD_ENCRYPTION_KEY` | 32 random bytes, base64 (`openssl rand -base64 32`). Encrypts phone numbers. Set it once and keep it safe. Then run `npm run privacy:encrypt` once to encrypt numbers saved earlier. |
+| `RESEND_API_KEY` or `SMTP_URL`, plus `EMAIL_FROM` | Needed for parent approval emails. `SMTP_URL` works with a Gmail app password. Without either, the student is told the email could not be sent. |
 
 ### Demo mode
 
 For showing Seatwise to people without real users yet:
 
 ```bash
-npm run demo:on                                   # 500 sample students, 10 sample colleges with credits and activity
+npm run demo:on                                   # 500 sample students, 20 sample colleges with credits and activity
 npm run demo:on -- --college you.other@gmail.com  # make that (signed-in) account a demo college's admissions officer
 npm run demo:on -- --student you@gmail.com        # let demo colleges see your (onboarded) student account; sends it two shortlists
 npm run demo:off                                  # delete every demo row; real data is untouched
 ```
 
-The demo is deterministic and builds in about a second. It has 500 students across all six streams (42% wrote an About me), and 10 colleges across engineering, medicine, commerce, law, design, agriculture and hospitality. Those colleges have bought 16 credit packs (₹68,500 of sample payments), sent about 380 shortlists and offers, and opened about 110 contacts.
+The demo is deterministic and builds in about two seconds. It has 500 students across all six streams (212 wrote an About me), and 20 colleges in 14 states across engineering, medicine, pharmacy, commerce, law, design, agriculture and hospitality, government, aided and private. Those colleges have bought 30 credit packs (₹1,31,500 of sample payments), sent about 860 shortlists and offers, and opened about 290 contacts.
 
 It is kept fully apart from real data:
 - Demo rows are flagged.
@@ -138,9 +140,9 @@ Buy credits in Razorpay test mode with UPI ID `success@razorpay` or a test card.
 ## Tests
 
 ```bash
-npm run lint && npm run typecheck && npm test   # ESLint, TypeScript, 32 unit tests
+npm run lint && npm run typecheck && npm test   # ESLint, TypeScript, 42 unit tests
 npm run build && npm start                      # in one terminal
-npm run demo:on && npm run test:e2e             # in another: 25 browser tests on your local database
+npm run demo:on && npm run test:e2e             # in another: 27 browser tests on your local database
 ```
 
 The end-to-end suite creates signed-in test accounts directly in the database (Google sign-in cannot be automated), and removes them afterwards. It refuses to run against any database that is not local. It uses your installed Google Chrome; set `CHROME_PATH` to use another Chromium.
@@ -153,7 +155,7 @@ The end-to-end suite creates signed-in test accounts directly in the database (G
    - the Neon pooled connection string as `DATABASE_URL`.
 3. **Google:** add `https://<your-domain>/api/auth/callback/google` to the OAuth client's redirect URIs.
 4. **Razorpay:** add the webhook `https://<your-domain>/api/payments/webhook` with events `payment.captured`, `order.paid` and `payment.failed`, and set `RAZORPAY_WEBHOOK_SECRET`. Switch to live keys after KYC.
-5. **Email:** verify your domain in Resend and set `EMAIL_FROM`.
+5. **Email:** set `SMTP_URL` (a Gmail app password is enough) or verify a domain in Resend and set `RESEND_API_KEY`, then set `EMAIL_FROM`.
 
 Uploaded documents are stored in Postgres, so no disk or object storage is needed. Before a public launch, publish a grievance officer contact on `/privacy` (`lib/brand.ts`) and have the terms reviewed.
 

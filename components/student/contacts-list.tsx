@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { RateContact, WithdrawButton } from "@/components/student/contact-actions";
+import { ReportCollege } from "@/components/student/report-college";
 import { Empty, Tag } from "@/components/ui/bits";
 import { CREDIT_BACK_HOURS } from "@/lib/credits";
 import { db } from "@/lib/db";
@@ -51,6 +52,7 @@ export async function ContactsList({ userId }: { userId: string }) {
                     <div className="flex items-center gap-3">
                       {c.unlock && active ? <Link href={`/me/contacts/${c.id}`} className="h-8 rounded-md bg-brand px-3 text-[13px] leading-8 text-white">Messages{c._count.messages ? ` (${c._count.messages})` : ""}</Link> : null}
                       {c.unlock ? <RateContact id={c.id} current={c.rating?.rating ?? null} /> : null}
+                      <ReportCollege institutionId={c.institutionId} consentId={c.id} collegeName={titleCase(c.institution.name)} />
                     </div>
                     {active ? <WithdrawButton id={c.id} unlockedRecently={recent} /> : null}
                   </div>
